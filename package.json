@@ -1,0 +1,17 @@
+{
+  "name": "salescheck",
+  "version": "1.0.0",
+  "description": "Sales Health Check Assessment Tool",
+  "scripts": {
+    "start": "npx live-server frontend --port=5500 --no-browser",
+    "dev": "npx live-server frontend --port=5500"
+  },
+  "keywords": [
+    "sales",
+    "assessment",
+    "pmi",
+    "ai"
+  ],
+  "author": "",
+  "license": "ISC"
+}

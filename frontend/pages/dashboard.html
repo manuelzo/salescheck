@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Health Check - Dashboard Risultati</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans">
+    <nav id="navbar-placeholder"></nav>
+
+    <main id="dashboard-root" class="max-w-6xl mx-auto px-4 py-12">
+        <!-- Loading skeleton (sostituito dal layout engine via JS) -->
+        <div class="animate-pulse space-y-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="space-y-3">
+                    <div class="h-10 bg-gray-200 rounded w-72"></div>
+                    <div class="h-6 bg-gray-200 rounded w-96"></div>
+                </div>
+                <div class="h-28 bg-gray-200 rounded-2xl w-48"></div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="h-80 bg-gray-200 rounded-2xl"></div>
+                <div class="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="h-36 bg-gray-200 rounded-xl"></div>
+                    <div class="h-36 bg-gray-200 rounded-xl"></div>
+                    <div class="h-36 bg-gray-200 rounded-xl"></div>
+                    <div class="h-36 bg-gray-200 rounded-xl"></div>
+                    <div class="h-36 bg-gray-200 rounded-xl"></div>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="h-64 bg-gray-200 rounded-2xl"></div>
+                <div class="lg:col-span-2 h-64 bg-gray-200 rounded-2xl"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Markdown Parser + Sanitizer -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+    <script type="module" src="../js/dashboard.js"></script>
+</body>
+</html>

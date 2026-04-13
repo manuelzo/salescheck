@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SalesCheckPMI - Sales Health Check</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        [data-i18n] { visibility: hidden; }
+        .i18n-ready [data-i18n] { visibility: visible; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans">
+    <nav class="bg-white border-b border-gray-100 px-6 py-4 flex justify-between items-center shadow-sm">
+        <div class="flex items-center gap-2">
+            <span class="w-8 h-8 bg-blue-900 rounded-lg flex items-center justify-center text-white font-bold">S</span>
+            <span id="nav-title" data-i18n="app.title" class="text-xl font-black text-blue-900 tracking-tighter">SalesCheck</span>
+        </div>
+        <div class="flex items-center gap-4">
+            <button id="lang-switcher" class="flex items-center gap-1.5 text-base font-bold text-gray-500 hover:text-blue-700 px-2 py-1 rounded-lg hover:bg-gray-100 transition-all"></button>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="max-w-6xl mx-auto px-4 py-20 text-center">
+            <h1 id="hero-title" data-i18n="hero.title" class="text-5xl md:text-6xl font-black text-blue-900 mb-6 leading-tight">
+                Misura la salute della tua organizzazione commerciale.
+            </h1>
+            <p id="hero-subtitle" data-i18n="hero.subtitle" class="text-xl text-gray-600 mb-10 max-w-2xl mx-auto">
+                Caricamento...
+            </p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center">
+                <a href="pages/login.html" id="hero-cta" data-i18n="hero.cta" class="bg-blue-700 hover:bg-blue-800 text-white font-bold py-4 px-10 rounded-xl text-lg transition-all transform hover:scale-105 shadow-xl">
+                    Accedi per iniziare
+                </a>
+            </div>
+            <p id="hero-note" data-i18n="hero.note" class="mt-6 text-sm text-gray-400"></p>
+        </section>
+
+        <!-- Features -->
+        <section class="bg-white py-20 border-t border-gray-100">
+            <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-12">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-blue-100 text-blue-700 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                        </svg>
+                    </div>
+                    <h3 id="feat-quant-title" data-i18n="features.quant.title" class="text-xl font-bold mb-3">Analisi Quantitativa</h3>
+                    <p id="feat-quant-desc" data-i18n="features.quant.desc" class="text-gray-600">Score su 5 dimensioni chiave: Strategia, Processi, Strumenti, Team e KPI.</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-orange-100 text-orange-600 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                    <h3 id="feat-ai-title" data-i18n="features.ai.title" class="text-xl font-bold mb-3">Report Basato su AI</h3>
+                    <p id="feat-ai-desc" data-i18n="features.ai.desc" class="text-gray-600">L'AI analizza le tue risposte testuali e genera un report personalizzato.</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-green-100 text-green-600 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                        </svg>
+                    </div>
+                    <h3 id="feat-bench-title" data-i18n="features.bench.title" class="text-xl font-bold mb-3">Benchmark di Settore</h3>
+                    <p id="feat-bench-desc" data-i18n="features.bench.desc" class="text-gray-600">Confronta le tue performance con i dati medi delle aziende italiane ed europee del tuo settore.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-900 text-gray-500 py-12">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <p id="footer-copy" data-i18n="footer.copy">&copy; 2026 SalesCheck. Tutti i diritti riservati.</p>
+            <div class="flex justify-center gap-6 mt-4 text-sm">
+                <a href="#" id="footer-privacy" data-i18n="footer.privacy" class="hover:text-white transition-colors">Privacy Policy</a>
+                <a href="#" id="footer-terms" data-i18n="footer.terms" class="hover:text-white transition-colors">Termini di Servizio</a>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>

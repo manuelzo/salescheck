@@ -1,0 +1,395 @@
+{
+  "_readme": "File di configurazione del workflow SalesCheck. Schema v2.0: campi standardizzati con i18n inline { it, en }. 'input_data' definisce schema assessment + metadati UI per il rendering dinamico del form. 'output_data' definisce data template della risposta API + sections/widgets per il rendering dinamico della dashboard.",
+
+  "webhook_url": "https://YOUR_N8N_HOST/webhook/YOUR_WEBHOOK_ID",
+
+  "dev_mode": true,
+  "localization_mode": false,
+
+  "input_data": {
+    "description": "sales_health_check_IT_EN",
+    "version": "2.0",
+    "title": { "it": "Sales Check", "en": "Sales Check" },
+    "subtitle": { "it": "Mini-Assessment della Salute Commerciale", "en": "Commercial Health Mini-Assessment" },
+    "layout": "single_page",
+    "dimensions": [
+      {
+        "id": "strategia",
+        "label": { "it": "Strategia", "en": "Strategy" },
+        "description": { "it": "Chiarezza e coerenza della strategia commerciale", "en": "Clarity and coherence of commercial strategy" }
+      },
+      {
+        "id": "processi",
+        "label": { "it": "Processi", "en": "Processes" },
+        "description": { "it": "Formalizzazione ed efficacia dei processi commerciali", "en": "Formalisation and effectiveness of commercial processes" }
+      },
+      {
+        "id": "strumenti",
+        "label": { "it": "Strumenti", "en": "Tools" },
+        "description": { "it": "Adeguatezza degli strumenti e delle tecnologie a supporto delle vendite", "en": "Adequacy of tools and technologies supporting sales" }
+      },
+      {
+        "id": "persone",
+        "label": { "it": "Team", "en": "Team" },
+        "description": { "it": "Organizzazione, competenze e sviluppo del team vendite", "en": "Organisation, skills and development of the sales team" }
+      },
+      {
+        "id": "kpi",
+        "label": { "it": "KPI", "en": "KPIs" },
+        "description": { "it": "Misurazione delle performance e sistema di incentivazione", "en": "Performance measurement and incentive system" }
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "textarea",
+        "label": { "it": "Azienda e Contesto", "en": "Company and Context" },
+        "description": {
+          "it": "Descrivi brevemente la tua azienda: settore, mercato di riferimento (B2B/B2C), dimensione (fatturato e numero dipendenti nel reparto vendite), e area geografica servita.",
+          "en": "Briefly describe your company: sector, target market (B2B/B2C), size (revenue and number of salespeople), and geographic area served."
+        },
+        "placeholder": {
+          "it": "Es: Operiamo nel B2B alimentare, fatturiamo 15M\u20ac, abbiamo 8 venditori e copriamo il mercato italiano con espansione in Europa...",
+          "en": "E.g. We operate in B2B food, generate \u20ac15M revenue, have 8 salespeople and cover the Italian market with expansion into Europe..."
+        },
+        "validation": { "required": true, "minLength": 80, "maxLength": 1500 },
+        "dimension_primaria": "strategia",
+        "dimensioni_secondarie": [],
+        "peso": 1.0,
+        "nota_agente": "Questa risposta fornisce il contesto per la ricerca web di benchmark di settore, trend e contesto competitivo. L'agente pu\u00f2 usare nome azienda e settore per arricchire l'analisi."
+      },
+      {
+        "id": "q2",
+        "type": "textarea",
+        "label": { "it": "Strategia Commerciale", "en": "Commercial Strategy" },
+        "description": {
+          "it": "Quali sono i principali obiettivi commerciali dell'azienda per i prossimi 12 mesi? Su quali clienti, canali o mercati intendete crescere e cosa vi differenzia dalla concorrenza?",
+          "en": "What are the company's main commercial objectives for the next 12 months? Which customers, channels or markets do you plan to grow in, and what differentiates you from the competition?"
+        },
+        "placeholder": {
+          "it": "Es: Vogliamo crescere del 15% nel canale indiretto, sviluppare l'export in Germania e Francia. Ci differenziamo per la qualit\u00e0 premium e il servizio post-vendita...",
+          "en": "E.g. We want to grow 15% in the indirect channel, develop exports in Germany and France. We differentiate through premium quality and after-sales service..."
+        },
+        "validation": { "required": true, "minLength": 80, "maxLength": 1500 },
+        "dimension_primaria": "strategia",
+        "dimensioni_secondarie": [],
+        "peso": 1.2,
+        "nota_agente": "Valutare chiarezza, specificit\u00e0 e coerenza della strategia. Una strategia vaga o generica \u00e8 un segnale negativo."
+      },
+      {
+        "id": "q3",
+        "type": "textarea",
+        "label": { "it": "Acquisizione Nuovi Clienti", "en": "New Customer Acquisition" },
+        "description": {
+          "it": "Come acquisite nuovi clienti? Descrivete il processo: chi se ne occupa, con quali strumenti e con quale frequenza. Il processo \u00e8 formalizzato o lasciato all'iniziativa individuale?",
+          "en": "How do you acquire new customers? Describe the process: who is responsible, which tools are used and how often. Is the process formalised or left to individual initiative?"
+        },
+        "placeholder": {
+          "it": "Es: Ogni venditore cerca nuovi clienti in autonomia, principalmente tramite fiere e passaparola. Non abbiamo un processo formalizzato n\u00e9 un CRM per tracciare i prospect...",
+          "en": "E.g. Each salesperson finds new customers independently, mainly through trade fairs and word of mouth. We have no formalised process or CRM to track prospects..."
+        },
+        "validation": { "required": true, "minLength": 80, "maxLength": 1500 },
+        "dimension_primaria": "processi",
+        "dimensioni_secondarie": ["strumenti"],
+        "peso": 1.3,
+        "nota_agente": "Processo critico. Valutare: formalizzazione, strumenti usati, frequenza, responsabilit\u00e0 chiare, tracciabilit\u00e0. L'assenza di CRM e la dipendenza dall'iniziativa individuale sono segnali di bassa maturit\u00e0."
+      },
+      {
+        "id": "q4",
+        "type": "textarea",
+        "label": { "it": "Gestione Opportunit\u00e0 e Pipeline", "en": "Opportunity and Pipeline Management" },
+        "description": {
+          "it": "Come gestite le trattative commerciali in corso? Esiste una pipeline di vendita condivisa? Con quali criteri qualificate un'opportunit\u00e0 e come ne prevedete la chiusura?",
+          "en": "How do you manage ongoing commercial negotiations? Is there a shared sales pipeline? What criteria do you use to qualify an opportunity and how do you forecast its closure?"
+        },
+        "placeholder": {
+          "it": "Es: Le trattative vengono gestite dal singolo venditore sul proprio file Excel. Non abbiamo criteri standard per qualificare le opportunit\u00e0 n\u00e9 una pipeline condivisa...",
+          "en": "E.g. Each salesperson manages negotiations using their own Excel file. We have no standard criteria for qualifying opportunities and no shared pipeline..."
+        },
+        "validation": { "required": true, "minLength": 80, "maxLength": 1500 },
+        "dimension_primaria": "processi",
+        "dimensioni_secondarie": ["kpi"],
+        "peso": 1.2,
+        "nota_agente": "Valutare: esistenza di una pipeline condivisa, criteri di qualificazione, prevedibilit\u00e0 dei risultati, visibilit\u00e0 per il management. Processi destrutturati = scoring basso."
+      },
+      {
+        "id": "q5",
+        "type": "textarea",
+        "label": { "it": "Strumenti e Tecnologie", "en": "Tools and Technologies" },
+        "description": {
+          "it": "Quali strumenti usate per supportare le vendite? (es. CRM, ERP, Excel, tool personali). Per ciascuno, indicate se \u00e8 uno strumento aziendale o personale e se ne siete soddisfatti.",
+          "en": "Which tools do you use to support sales? (e.g. CRM, ERP, Excel, personal tools). For each one, indicate whether it is a company or personal tool and whether you are satisfied with it."
+        },
+        "placeholder": {
+          "it": "Es: Usiamo l'ERP aziendale per gli ordini (soddisfacente) e file Excel personali per gestire i contatti (insoddisfacente). Non abbiamo un CRM...",
+          "en": "E.g. We use the company ERP for orders (satisfactory) and personal Excel files to manage contacts (unsatisfactory). We have no CRM..."
+        },
+        "validation": { "required": true, "minLength": 80, "maxLength": 1500 },
+        "dimension_primaria": "strumenti",
+        "dimensioni_secondarie": [],
+        "peso": 1.2,
+        "nota_agente": "Valutare: presenza/assenza CRM, livello di shadow IT (strumenti personali che compensano lacune aziendali), soddisfazione, copertura dei processi chiave. Molti strumenti personali = gap tecnologico."
+      },
+      {
+        "id": "q6",
+        "type": "textarea",
+        "label": { "it": "Organizzazione e Struttura Vendite", "en": "Sales Organisation and Structure" },
+        "description": {
+          "it": "Descrivi la struttura del team vendite: quante persone, quali ruoli, come sono organizzate (per area, per canale, per tipo di cliente) e a chi riportano.",
+          "en": "Describe the structure of the sales team: how many people, what roles, how are they organised (by area, channel, or type of customer) and who do they report to."
+        },
+        "placeholder": {
+          "it": "Es: Il team vendite \u00e8 composto da 12 persone: 1 direttore vendite, 2 area manager (Nord/Sud), 8 venditori e 1 back-office. Organizzazione puramente geografica...",
+          "en": "E.g. The sales team consists of 12 people: 1 sales director, 2 area managers (North/South), 8 salespeople and 1 back-office. Purely geographical organisation..."
+        },
+        "validation": { "required": true, "minLength": 80, "maxLength": 1500 },
+        "dimension_primaria": "persone",
+        "dimensioni_secondarie": [],
+        "peso": 1.0,
+        "nota_agente": "Valutare: dimensionamento rispetto al fatturato e al numero clienti, chiarezza dei ruoli, logica organizzativa (geografica vs. per cliente/canale), presenza di ruoli specializzati (key account, promoter)."
+      },
+      {
+        "id": "q7",
+        "type": "textarea",
+        "label": { "it": "Competenze e Formazione", "en": "Skills and Training" },
+        "description": {
+          "it": "Come valuti il livello di competenze del team vendite? Negli ultimi 12 mesi sono state fatte attivit\u00e0 di formazione o coaching? Se s\u00ec, su quali temi?",
+          "en": "How do you assess the skill level of the sales team? In the last 12 months, have there been any training or coaching activities? If so, on what topics?"
+        },
+        "placeholder": {
+          "it": "Es: Il team ha buone competenze di relazione ma lacune nella vendita consultiva. L'ultima formazione risale a 18 mesi fa ed era un corso generico di comunicazione...",
+          "en": "E.g. The team has good relationship skills but gaps in consultative selling. The last training was 18 months ago and was a generic communication course..."
+        },
+        "validation": { "required": true, "minLength": 80, "maxLength": 1500 },
+        "dimension_primaria": "persone",
+        "dimensioni_secondarie": [],
+        "peso": 1.1,
+        "nota_agente": "Valutare: frequenza formazione, pertinenza rispetto al ruolo, gap percepiti, investimento dell'azienda nello sviluppo. Formazione assente o generica = scoring basso."
+      },
+      {
+        "id": "q8",
+        "type": "textarea",
+        "label": { "it": "KPI e Misurazione Performance", "en": "KPIs and Performance Measurement" },
+        "description": {
+          "it": "Quali indicatori (KPI) utilizzate per misurare la performance commerciale? Distingui tra KPI di attivit\u00e0 (es. visite, chiamate), di obiettivo (es. nuovi clienti) e di risultato (es. fatturato, margine).",
+          "en": "Which indicators (KPIs) do you use to measure commercial performance? Distinguish between activity KPIs (e.g. visits, calls), objective KPIs (e.g. new customers) and result KPIs (e.g. revenue, margin)."
+        },
+        "placeholder": {
+          "it": "Es: Misuriamo solo il fatturato a consuntivo. Non tracciamo KPI di attivit\u00e0 come visite o chiamate, n\u00e9 KPI intermedi come il numero di nuovi clienti...",
+          "en": "E.g. We only measure revenue after the fact. We do not track activity KPIs such as visits or calls, nor intermediate KPIs such as the number of new customers..."
+        },
+        "validation": { "required": true, "minLength": 80, "maxLength": 1500 },
+        "dimension_primaria": "kpi",
+        "dimensioni_secondarie": [],
+        "peso": 1.3,
+        "nota_agente": "Valutare: presenza di KPI su tutti e tre i livelli (attivit\u00e0, obiettivi, risultati), tracciabilit\u00e0, frequenza di revisione. KPI solo su risultati finali = maturit\u00e0 bassa. L'utente che non sa distinguere le tre tipologie \u00e8 gi\u00e0 un segnale."
+      },
+      {
+        "id": "q9",
+        "type": "textarea",
+        "label": { "it": "Incentivazione e Allineamento", "en": "Incentivisation and Alignment" },
+        "description": {
+          "it": "Il sistema di incentivazione dei venditori \u00e8 collegato ai KPI? I venditori lo percepiscono come equo e motivante? Descrivilo brevemente.",
+          "en": "Is the salespeople's incentive scheme linked to KPIs? Do salespeople perceive it as fair and motivating? Describe it briefly."
+        },
+        "placeholder": {
+          "it": "Es: L'incentivo variabile \u00e8 legato al solo fatturato (80%) e al numero di nuovi clienti (20%). I venditori lo percepiscono come parzialmente equo ma non motivante...",
+          "en": "E.g. Variable compensation is tied to revenue alone (80%) and number of new customers (20%). Salespeople find it partially fair but not particularly motivating..."
+        },
+        "validation": { "required": true, "minLength": 80, "maxLength": 1500 },
+        "dimension_primaria": "kpi",
+        "dimensioni_secondarie": ["persone"],
+        "peso": 1.1,
+        "nota_agente": "Valutare: allineamento incentivi con strategia e KPI operativi, percezione di equit\u00e0, copertura dei comportamenti desiderati. Incentivi disallineati = impatto negativo su KPI e Persone."
+      },
+      {
+        "id": "q10",
+        "type": "textarea",
+        "label": { "it": "Sfide e Priorit\u00e0", "en": "Challenges and Priorities" },
+        "description": {
+          "it": "Quali sono le 3 principali sfide o frustrazioni che affronti nella gestione commerciale oggi? Cosa cambieresti per primo se potessi?",
+          "en": "What are the 3 main challenges or frustrations you face in commercial management today? What would you change first if you could?"
+        },
+        "placeholder": {
+          "it": "Es: 1. Mancanza di visibilit\u00e0 sulle trattative in corso. 2. Troppo tempo dedicato ad attivit\u00e0 amministrative. 3. Difficolt\u00e0 a trovare nuovi clienti in modo sistematico...",
+          "en": "E.g. 1. Lack of visibility into ongoing negotiations. 2. Too much time spent on administrative tasks. 3. Difficulty finding new customers in a systematic way..."
+        },
+        "validation": { "required": true, "minLength": 80, "maxLength": 1500 },
+        "dimension_primaria": "strategia",
+        "dimensioni_secondarie": ["processi", "strumenti", "persone", "kpi"],
+        "peso": 1.0,
+        "nota_agente": "Domanda aperta di sicurezza. Cattura segnali non emersi nelle domande precedenti e rivela le vere priorit\u00e0 percepite. Usare per confermare o correggere i punteggi delle altre dimensioni."
+      }
+    ],
+    "benchmarks": {
+      "_note": "Punteggi medi di benchmark per dimensione. Modificando questi valori si aggiorna il confronto mostrato nella dashboard. I valori devono essere aggiornati anche nel nodo n8n per mantenere la coerenza con il calcolo del gap.",
+      "strategia": 3.3,
+      "processi": 3.0,
+      "strumenti": 3.1,
+      "persone": 3.2,
+      "kpi": 2.9,
+      "overall": 3.1
+    }
+  },
+
+  "output_data": {
+    "_schema_note": "I campi sotto 'data_template' documentano la struttura della risposta API dal workflow n8n. I campi 'sections' e 'widgets' definiscono come renderizzare quei dati nella dashboard.",
+
+    "data_template": {
+      "ai_evaluations": {
+        "q1":  { "score": 3, "motivazione": "<motivazione in max 30 parole>" },
+        "q2":  { "score": 4, "motivazione": "<motivazione in max 30 parole>" },
+        "q3":  { "score": 1, "motivazione": "<motivazione in max 30 parole>" },
+        "q4":  { "score": 2, "motivazione": "<motivazione in max 30 parole>" },
+        "q5":  { "score": 1, "motivazione": "<motivazione in max 30 parole>" },
+        "q6":  { "score": 2, "motivazione": "<motivazione in max 30 parole>" },
+        "q7":  { "score": 2, "motivazione": "<motivazione in max 30 parole>" },
+        "q8":  { "score": 1, "motivazione": "<motivazione in max 30 parole>" },
+        "q9":  { "score": 2, "motivazione": "<motivazione in max 30 parole>" },
+        "q10": { "score": 4, "motivazione": "<motivazione in max 30 parole>" }
+      },
+      "scores": {
+        "strategia": {
+          "label": "Strategia",
+          "score": 3.25,
+          "max": 5,
+          "benchmark": 3.3,
+          "gap": -0.05,
+          "dettagli": [
+            { "id": "q1", "titolo": "<titolo domanda>", "score": 3, "peso": 1.0, "motivazione": "<motivazione LLM>" }
+          ]
+        },
+        "processi":  { "label": "Processi",  "score": 1.5, "max": 5, "benchmark": 3.0, "gap": -1.5,  "dettagli": [] },
+        "strumenti": { "label": "Strumenti", "score": 1.0, "max": 5, "benchmark": 3.1, "gap": -2.1,  "dettagli": [] },
+        "persone":   { "label": "Team",      "score": 2.0, "max": 5, "benchmark": 3.2, "gap": -1.2,  "dettagli": [] },
+        "kpi":       { "label": "KPI",       "score": 1.5, "max": 5, "benchmark": 2.9, "gap": -1.4,  "dettagli": [] }
+      },
+      "overall_score": 1.85,
+      "overall_benchmark": 3.1,
+      "top_3_priorities": [
+        { "id": "strumenti", "label": "Strumenti", "score": 1.0, "benchmark": 3.1, "gap": -2.1 },
+        { "id": "processi",  "label": "Processi",  "score": 1.5, "benchmark": 3.0, "gap": -1.5 },
+        { "id": "kpi",       "label": "KPI",       "score": 1.5, "benchmark": 2.9, "gap": -1.4 }
+      ],
+      "analisi_a1": {
+        "r0_contesto_mercato": "<sintesi del contesto di mercato ricercato dall'agente>",
+        "r0_fonti_principali": ["<fonte 1>", "<fonte 2>"],
+        "a1_coerenza": "alta | media | bassa | non_valutabile",
+        "a1_elementi_coerenti": "<elementi della descrizione azienda confermati dai dati di mercato>",
+        "a1_elementi_mancanti": "<informazioni rilevanti non menzionate dall'utente>",
+        "a1_rischi_non_menzionati": "<rischi di mercato che l'utente non ha considerato>",
+        "a1_sintesi": "<sintesi dell'analisi A1 in max 100 parole>"
+      },
+      "analisi_a2": {
+        "a2_coerenza_strategia": "alta | media | bassa",
+        "a2_punti_forza_strategia": "<elementi della strategia coerenti con il contesto reale>",
+        "a2_criticita_strategia": "<elementi della strategia problematici o non coerenti>",
+        "a2_opportunita_non_colte": "<opportunit\u00e0 di mercato che la strategia non indirizza>",
+        "a2_sintesi": "<sintesi dell'analisi A2 in max 100 parole>"
+      },
+      "analisi_a3": {
+        "a3_diagnosi_corretta": "s\u00ec | parzialmente | no",
+        "a3_sfide_confermate": "<sfide dichiarate dall'utente che l'analisi conferma come prioritarie>",
+        "a3_punti_ciechi": "<criticit\u00e0 importanti non menzionate dall'utente emerse dall'analisi>",
+        "a3_priorita_suggerite": "<le 3 priorit\u00e0 di intervento ordinate per impatto reale>",
+        "a3_sintesi": "<sintesi dell'analisi A3 in max 100 parole>"
+      },
+      "ai_report": "## Titolo Report\n\n<testo markdown del report qualitativo completo generato dall'AI>",
+      "ai_model_scoring": "claude-haiku-4-5-20251001",
+      "ai_model_analisi": "claude-sonnet-4-20250514",
+      "ai_model_report": "claude-sonnet-4-20250514"
+    },
+
+    "layout_type": "dashboard",
+
+    "sections": [
+      {
+        "id": "header",
+        "css_class": "flex flex-col md:flex-row justify-between items-center mb-12 gap-6",
+        "widgets": ["dashboard_title", "overview_score"]
+      },
+      {
+        "id": "charts_and_cards",
+        "css_class": "grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12",
+        "widgets": ["radar_analysis", "score_cards"]
+      },
+      {
+        "id": "priorities_and_report",
+        "css_class": "grid grid-cols-1 lg:grid-cols-3 gap-8",
+        "widgets": ["top_priorities", "ai_report_text"]
+      },
+      {
+        "id": "details",
+        "css_class": "mt-16",
+        "widgets": ["question_details"]
+      }
+    ],
+
+    "widgets": [
+      {
+        "id": "dashboard_title",
+        "component": "DashboardHeader",
+        "title": { "it": "Risultati SalesCheck", "en": "SalesCheck Results" },
+        "subtitle": { "it": "Ecco l'analisi dettagliata della tua organizzazione commerciale.", "en": "Here is the detailed analysis of your sales organisation." }
+      },
+      {
+        "id": "overview_score",
+        "component": "HeroScore",
+        "data_binding": { "score": "overall_score", "benchmark": "overall_benchmark" },
+        "options": {
+          "score_label": { "it": "Score Globale", "en": "Overall Score" },
+          "benchmark_prefix": { "it": "Benchmark", "en": "Benchmark" }
+        }
+      },
+      {
+        "id": "radar_analysis",
+        "component": "RadarChart",
+        "grid_span": "lg:col-span-1",
+        "title": { "it": "Profilo Commerciale", "en": "Commercial Profile" },
+        "data_binding": { "scores": "scores" },
+        "options": {
+          "your_score_label": { "it": "Il Tuo Punteggio", "en": "Your Score" },
+          "benchmark_label": { "it": "Benchmark del tuo settore", "en": "Industry Benchmark" },
+          "max_value": 5
+        }
+      },
+      {
+        "id": "score_cards",
+        "component": "ScoreCards",
+        "grid_span": "lg:col-span-2",
+        "data_binding": { "scores": "scores" },
+        "options": {
+          "benchmark_prefix": { "it": "Benchmark", "en": "Benchmark" }
+        }
+      },
+      {
+        "id": "top_priorities",
+        "component": "PriorityList",
+        "grid_span": "lg:col-span-1",
+        "title": { "it": "Top 3 Priorit\u00e0", "en": "Top 3 Priorities" },
+        "data_binding": { "items": "top_3_priorities" },
+        "options": {
+          "gap_label": { "it": "Gap", "en": "Gap" },
+          "no_priorities_text": { "it": "Nessuna priorit\u00e0 specifica identificata.", "en": "No specific priorities identified." },
+          "show_cta": true,
+          "cta_title": { "it": "Prossimo Step", "en": "Next Step" },
+          "cta_body": { "it": "Se vuoi migliorare le tue performance commerciali scopri UPSELL.", "en": "If you want to improve your commercial performance, discover UPSELL." },
+          "cta_link_text": { "it": "Scopri UPSELL", "en": "Discover UPSELL" }
+        }
+      },
+      {
+        "id": "ai_report_text",
+        "component": "MarkdownViewer",
+        "grid_span": "lg:col-span-2",
+        "title": { "it": "Report AI Personalizzato", "en": "Personalized AI Report" },
+        "data_binding": { "content": "ai_report" }
+      },
+      {
+        "id": "question_details",
+        "component": "DetailsList",
+        "title": { "it": "Analisi Dettagliata per Domanda", "en": "Detailed Analysis by Question" },
+        "data_binding": { "scores": "scores" }
+      }
+    ]
+  }
+}

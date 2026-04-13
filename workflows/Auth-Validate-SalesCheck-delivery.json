@@ -1,0 +1,273 @@
+{
+  "name": "Auth-Validate-SalesCheck",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "ebae3cb4-768e-4e79-913b-d42f17cc3a16",
+      "name": "Execute Workflow Trigger",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1,
+      "position": [
+        -1072,
+        -320
+      ],
+      "notes": "### 1. `Execute Workflow Trigger`\n\n```\nEntry point — triggered by the parent workflow via \"Execute Workflow\" node.\nReceives the full webhook data including headers (with Authorization JWT).\nNo parameters — just passes the caller's data through.\n```"
+    },
+    {
+      "parameters": {
+        "url": "=https://YOUR_PROJECT.supabase.co/auth/v1/user",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $node[\"Execute Workflow Trigger\"].json[\"headers\"][\"authorization\"] }}"
+            },
+            {
+              "name": "apikey",
+              "value": "YOUR_SUPABASE_ANON_KEY"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "fb82e7e5-3b68-4a9d-a2c7-6aa0e2336d15",
+      "name": "Verify Supabase JWT",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -816,
+        -320
+      ],
+      "onError": "continueErrorOutput",
+      "notes": "### 2. `Verify Supabase JWT`\n\n```\nValidates the user's JWT token by calling Supabase Auth API.\nGET https://<supabase_url>/auth/v1/user\nHeaders: Authorization (Bearer JWT from webhook), apikey (Supabase anon key).\n\nOn success: returns user object { id, email, ... } → continues to Conta Assessment.\nOn error (invalid/expired token): routes to Auth Failure via error output.\n\nThe apikey header uses the Supabase anon key (public, safe to include).\nThe Authorization header forwards the user's JWT from the original webhook request.\n```"
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "authorized",
+              "value": "true"
+            },
+            {
+              "name": "user_id",
+              "value": "={{ $node[\"Verify Supabase JWT\"].json[\"id\"] }}"
+            },
+            {
+              "name": "email",
+              "value": "=  {{ $node[\"Verify Supabase JWT\"].json[\"email\"] }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "e58c13c9-bd85-42c5-90b6-350deddec48d",
+      "name": "Auth Success",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 2,
+      "position": [
+        -32,
+        -400
+      ],
+      "notes": "### 5. `Auth Success`\n\n```\nSets the output fields for a successful authentication:\n  - authorized: \"true\"\n  - user_id: from Verify Supabase JWT response (user.id)\n  - email: from Verify Supabase JWT response (user.email)\n\nThese fields are read by the parent workflow to identify the user\nand save the assessment to Supabase with the correct user_id.\n```"
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "authorized",
+              "value": "false"
+            },
+            {
+              "name": "error",
+              "value": "Token non valido o scaduto"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "793b79e1-6519-4865-a57c-23862d643a9a",
+      "name": "Auth Failure",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 2,
+      "position": [
+        -32,
+        -160
+      ],
+      "notes": "### 6. `Auth Failure`\n\n```\nSets the output fields for a failed authentication:\n  - authorized: \"false\"\n  - error: \"Token non valido o scaduto\" (hardcoded Italian message)\n\nThis node is reached from 3 different paths:\n  1. JWT validation failed (invalid or expired token)\n  2. Assessment count query failed (Supabase error)\n  3. Assessment limit reached (count ≥ 3)\n\nThe parent workflow checks authorized === \"true\" and returns 401 if false.\n\n🔤 LOCALIZATION: The error message is hardcoded in Italian.\n    Currently: \"Token non valido o scaduto\"\n    English:   \"Invalid or expired token\"\n    Note: this message is not shown directly to the user — the parent\n    workflow wraps it in its own 401 response. But translating it\n    improves log readability for English-speaking developers.\n```"
+    },
+    {
+      "parameters": {
+        "url": "=https://YOUR_PROJECT.supabase.co/rest/v1/assessments?select=count&user_id=eq.{{ $node[\"Verify Supabase JWT\"].json[\"id\"] }}&schema_version=eq.2.0",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "YOUR_SUPABASE_ANON_KEY"
+            },
+            {
+              "name": "Authorization",
+              "value": "={{ $node[\"Execute Workflow Trigger\"].json[\"headers\"][\"authorization\"] }}"
+            },
+            {
+              "name": "Prefer",
+              "value": "count=exact"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -592,
+        -384
+      ],
+      "id": "ebb50c00-3f10-465d-8d38-f636e624ee13",
+      "name": "Conta Assessment",
+      "onError": "continueErrorOutput",
+      "notes": "### 3. `Conta Assessment`\n\n```\nCounts how many assessments this user has already submitted.\nGET https://<supabase_url>/rest/v1/assessments?select=count&user_id=eq.<user_id>\nHeader \"Prefer: count=exact\" returns the count in the response.\n\nUses the user's JWT for RLS compliance (Row Level Security).\nOn success: returns { count: N } → continues to Verifica Limite.\nOn error: routes to Auth Failure via error output.\n```"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "d041f79a-85b6-4b57-b983-19dcda2bfdde",
+              "leftValue": "={{ parseInt($node[\"Conta Assessment\"].json.count) }}",
+              "rightValue": 3,
+              "operator": {
+                "type": "number",
+                "operation": "lt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -336,
+        -464
+      ],
+      "id": "0390d241-a006-4e0e-8659-f5344a27d8aa",
+      "name": "Verifica Limite",
+      "notes": "### 4. `Verifica Limite`\n\n```\nChecks if the user has remaining free assessments.\nCondition: parseInt(count) < 3\n\nTRUE  (count < 3) → Auth Success — user can proceed.\nFALSE (count ≥ 3) → Auth Failure — limit reached.\n\nThe limit of 3 free assessments is hardcoded here.\nTo change the limit: modify the rightValue (currently 3) in this node's condition.\n```"
+    },
+    {
+      "parameters": {
+        "content": "\n\n## Important 🇬🇧\n\n### EN localization\n\nSalesCheck was developed in Italian. However, information for localizing the application into English has been included in the “**Notes**” field of each node.\n\nSub-workflow called by `SalesCheckPMI_v3_email` to validate the user's JWT token and enforce the assessment limit.\n\n## Pipeline Overview\n\n```\nExecute Workflow Trigger → Verify Supabase JWT\n  ├─ SUCCESS → Conta Assessment (count user's assessments)\n  │              ├─ count < 3 → Auth Success { authorized: \"true\", user_id, email }\n  │              └─ count ≥ 3 → Auth Failure { authorized: \"false\", error }\n  └─ ERROR  → Auth Failure { authorized: \"false\", error }\n```",
+        "height": 320,
+        "width": 880
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1120,
+        -832
+      ],
+      "typeVersion": 1,
+      "id": "44edb026-8e50-4605-ab06-e69deddfb278",
+      "name": "Sticky Note"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Execute Workflow Trigger": {
+      "main": [
+        [
+          {
+            "node": "Verify Supabase JWT",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify Supabase JWT": {
+      "main": [
+        [
+          {
+            "node": "Conta Assessment",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Auth Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conta Assessment": {
+      "main": [
+        [
+          {
+            "node": "Verifica Limite",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Auth Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verifica Limite": {
+      "main": [
+        [
+          {
+            "node": "Auth Success",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Auth Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "",
+  "meta": {
+    "instanceId": ""
+  },
+  "id": "",
+  "tags": [
+    {
+      "id": "",
+      "name": "SalesCheck"
+    },
+    {
+      "id": "",
+      "name": "github"
+    }
+  ]
+}

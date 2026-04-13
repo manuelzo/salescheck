@@ -1,0 +1,65 @@
+{
+  "description": "Test data for Sales Health Check — derived from the UPSELL report of ACME S.p.A.",
+  "version": "1.0",
+  "note": "The answers simulate a Sales Director completing the mini-assessment. Data is extracted and simplified from the full UPSELL report to test the LLM pipeline.",
+  "test_case": "ACME S.p.A. — B2B SME savoury snacks, systemic issues with tools, processes and roles",
+  "schema_version": "1.0",
+  "language": "en",
+  "user_profile": {
+    "nome": "Marco Bianchi",
+    "ruolo": "Sales Director",
+    "azienda": "ACME S.p.A."
+  },
+  "answers": {
+    "q1": {
+      "titolo": "Company and Context",
+      "domanda": "Briefly describe your company: sector, target market (B2B/B2C), size (revenue and number of salespeople), and geographic area served.",
+      "risposta": "ACME S.p.A. has been operating since 1996 in the B2B savoury snacks market. We generate approximately €95 million in revenue and have 38 people in the sales department, including 16 salespeople, 12 promoters, 2 sales managers for Italy, 2 export managers and a back-office team of 5 people. We operate primarily in Italy but are growing significantly abroad, particularly in Europe. We serve 571 clients across direct channels (industries, restaurant chains, artisans) and indirect channels (foodservice distributors), with end customers in the HoReCa segment. The European savoury snacks market is experiencing strong growth and is influenced by trends such as health and wellness, convenience and sustainability."
+    },
+    "q2": {
+      "titolo": "Commercial Strategy",
+      "domanda": "What are the company's main commercial objectives for the next 12 months? Which customers, channels or markets do you plan to grow in, and what differentiates you from the competition?",
+      "risposta": "Our strategy is based on a premium positioning, focusing on high value-added products with high service content. In Italy, we want to maximise penetration in the indirect channel through foodservice distributors and develop business with large restaurant chains. Abroad, we aim for a significant expansion of coverage in Europe, developing the indirect channel through local distributors and leveraging the value of Made in Italy. We differentiate through product quality and innovation, flexibility of offer and the ability to serve both premium and high-volume segments. However, I must admit that the export strategy is not uniformly understood across the entire structure, especially by the export managers."
+    },
+    "q3": {
+      "titolo": "New Customer Acquisition",
+      "domanda": "How do you acquire new customers? Describe the process: who is responsible, which tools are used and how often. Is the process formalised or left to individual initiative?",
+      "risposta": "The customer acquisition process is not formalised at any level of the structure. Each salesperson looks for new customers independently, mainly during trade fairs or through referrals from the existing network. Sales managers should coordinate this activity but in practice there is no structured penetration plan nor periodic meetings dedicated to prospecting. Export managers have very different approaches to acquiring new overseas distributors. We don't have a CRM, so contacts are managed on personal Excel files. We don't track prospecting KPIs such as number of leads contacted or conversion rate. The only metric is the number of new customers acquired at year-end, but without visibility on the process that got us there."
+    },
+    "q4": {
+      "titolo": "Opportunity and Pipeline Management",
+      "domanda": "How do you manage ongoing commercial negotiations? Is there a shared sales pipeline? What criteria do you use to qualify an opportunity and how do you forecast its closure?",
+      "risposta": "Opportunity management is poorly structured. When a customer shows interest in a new product or increasing volumes, the salesperson notes it in their personal file. We have no objective criteria to qualify opportunities: the assessment is based on the salesperson's gut feeling and relationship with the customer. There is no shared sales pipeline and therefore visibility on ongoing deals is very limited for me as Director. This makes it difficult to produce reliable forecasts. When an opportunity requires a product variant, the salesperson contacts R&D directly, but this process is not formalised and often creates inefficiencies in setting priorities. The decision-making process is also centralised: for discounts above 2-5%, my written approval is required, and this slows down commercial responsiveness."
+    },
+    "q5": {
+      "titolo": "Tools and Technologies",
+      "domanda": "Which tools do you use to support sales? (e.g. CRM, ERP, Excel, personal tools). For each one, indicate whether it is a company or personal tool and whether you are satisfied with it.",
+      "risposta": "The main tool is the company ERP, which we use for order management and invoicing. For order management it's fairly adequate, but it's insufficient for the complexities of export (customs procedures, documentation). We don't have a company CRM. This is our main shortcoming. As a result, each salesperson and manager has developed personal solutions: complex Excel files to track clients, prospects and opportunities, personal diaries for visit schedules, private LinkedIn accounts for prospecting. Promoters use even more rudimentary tools. Sales materials are also a problem: the product catalogue is available in PDF but not always up to date, sales arguments are generic and don't include competitor analysis, and there is no standardised Account Plan tool. Sales reporting is distributed monthly in Excel."
+    },
+    "q6": {
+      "titolo": "Sales Organisation and Structure",
+      "domanda": "Describe the sales team structure: how many people, what roles, how are they organised (by area, by channel, by customer type) and who do they report to.",
+      "risposta": "The sales structure has 38 people and reports to me as Sales Director. The organisation is hierarchical and purely geographic, with no distinction by customer type. I have 2 sales managers for North and South Italy, 2 export managers for overseas, 16 salespeople split across the two areas, 12 promoters distributed between Italy and abroad, and a back-office team of 5 people. Salespeople manage heterogeneous portfolios including industries, chains and artisans without specialisation. Some salespeople in the South manage over 60 clients, which is probably too many. The role of promoters is not clearly defined at a strategic level: there's ambiguity between tactical support to the distributor and development of end-customer demand. Export managers also have different visions of their role. We don't have specialised roles such as Key Account Manager."
+    },
+    "q7": {
+      "titolo": "Skills and Training",
+      "domanda": "How do you rate the skill level of the sales team? Have any training or coaching activities taken place in the last 12 months? If so, on what topics?",
+      "risposta": "The skill level is uneven. The sales force is ambitious and motivated but skills vary greatly. Senior salespeople have good relationship skills and know the market well, but lack structured consultative selling and strategic account management skills. Promoters have received generic training that is not well suited to their specific role. Export managers would need technical training on internationalisation and customs management. I myself have not participated in any training activities in the last 3 years. Overall, about 50% of the structure has not had training in over 12 months and a significant portion in over 24 months. The training activities that were carried out were perceived as having little relevance to the real daily challenges, especially for promoters."
+    },
+    "q8": {
+      "titolo": "KPIs and Performance Measurement",
+      "domanda": "What indicators (KPIs) do you use to measure commercial performance? Distinguish between activity KPIs (e.g. visits, calls), target KPIs (e.g. new customers) and outcome KPIs (e.g. revenue, margin).",
+      "risposta": "The KPI system is heavily skewed towards final results. For salespeople, the only formally monitored KPI is revenue. For sales managers: revenue and number of new customers above a certain threshold. For export managers: revenue and new customers. For promoters: number of visits to end customers. We don't systematically track activity KPIs such as the number of sales visits, calls, quotes sent or time spent on prospecting. We have no intermediate KPIs related to opportunity management such as conversion rate or pipeline value. We also lack customer satisfaction KPIs for back-office and specific KPIs to measure the value added by promoters in terms of sell-out. In practice, we measure where we end up but not how we get there."
+    },
+    "q9": {
+      "titolo": "Incentives and Alignment",
+      "domanda": "Is the salespeople's incentive system linked to KPIs? Do the salespeople perceive it as fair and motivating? Describe it briefly.",
+      "risposta": "The incentive plan is based almost exclusively on revenue. For salespeople: 100% revenue. For sales managers: 80% revenue and 20% new customers. For export managers: similar structure to sales managers. For promoters: sell-out KPIs linked to number of visits and activities. The variable bonus can reach up to 15% of annual salary. The average achievement level ranges from 55% for promoters to 85% for export managers. Sales managers and export managers perceive a strong misalignment: they are incentivised on revenue and margins but have no autonomy over the commercial budget or pricing levers. Promoters are frustrated because their KPIs measure activity but not commercial effectiveness. Overall motivation is mediocre, with export managers and promoters particularly demotivated."
+    },
+    "q10": {
+      "titolo": "Challenges and Priorities",
+      "domanda": "What are the 3 main challenges or frustrations you face in commercial management today? What would you change first if you could?",
+      "risposta": "The three main challenges I face are: 1. Lack of adequate technology tools, primarily a CRM. Without a CRM I have no visibility on activities, opportunities and forecasts. Each salesperson works on their own Excel and information remains in individual silos. This is the most urgent problem. 2. Non-formalised commercial processes. Prospecting, opportunity management and account management are left to individual initiative. We have no shared methodologies and this makes it impossible to scale and train new salespeople effectively. 3. Ambiguity of roles and responsibilities. Export managers and promoters don't have clear objectives aligned with the strategy. Sales managers have business development responsibilities but no commercial lever to act on. If I could change one thing tomorrow, I would implement an integrated CRM as the foundation for everything else."
+    }
+  }
+}

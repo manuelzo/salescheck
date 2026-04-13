@@ -1,0 +1,757 @@
+{
+  "name": "SalesCheckPMI_v3_email",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "00000000-0000-0000-0000-000000000000",
+        "responseMode": "responseNode",
+        "options": {
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Access-Control-Allow-Origin",
+                "value": "*"
+              },
+              {
+                "name": "Access-Control-Allow-Methods",
+                "value": "GET, POST, OPTIONS"
+              },
+              {
+                "name": "Access-Control-Allow-Headers",
+                "value": "Content-Type, Authorization"
+              }
+            ]
+          }
+        }
+      },
+      "id": "02b0ddc3-30ab-4502-ac4c-acf8aa023152",
+      "name": "webhookAnswers",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -864,
+        192
+      ],
+      "webhookId": "00000000-0000-0000-0000-000000000000",
+      "notes": "### 1. `webhookAnswers`\n\n```\nPOST webhook — receives assessment answers from the frontend.\n\nPayload: { schema_version, language, answers: { q1..q10 }, user_email }\nThe \"language\" field (\"it\" or \"en\") determines the output language.\nHeaders must include: Authorization: Bearer <supabase_jwt>\n```"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ error: true, code: 'AUTH_INVALID', message: $json.error || 'Token non valido, scaduto o limite assessment raggiunto' }) }}",
+        "options": {
+          "responseCode": 401,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      },
+      "id": "d6d59547-9965-4fb6-9bae-40ecb66cb809",
+      "name": "❌ Risposta 401",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        -176,
+        304
+      ],
+      "notes": "### 4. `❌ Risposta 401`\n\n```\nReturns 401 JSON error to the frontend.\nResponse: { error: true, code: \"AUTH_INVALID\", message: \"...\" }\n\n🔤 LOCALIZATION: The error message is hardcoded in Italian.\n    To localize: change the \"message\" value in responseBody.\n```"
+    },
+    {
+      "parameters": {
+        "jsCode": "// ══════════════════════════════════════════\n// CONFIGURAZIONE COMPLETA — Modifica qui\n// ══════════════════════════════════════════\n\nconst webhookData = $('webhookAnswers').first().json;\nconst webhookAnswers = webhookData.body?.answers || null;\nconst webhookLanguage = webhookData.body?.language || null;\nconst userEmail = $input.first().json.email || webhookData.body?.user_email || '';\n\n// ─── SCHEMA ASSESSMENT ───\nconst schema = {\n  \"description\": \"sales_health_check_IT\",\n  \"version\": \"1.0\",\n  \"title\": \"Sales Health Check\",\n  \"subtitle\": \"Mini-Assessment della Salute Commerciale per PMI\",\n  \"dimensions\": [\n    {\n      \"id\": \"strategia\",\n      \"label\": { \"it\": \"Strategia\", \"en\": \"Strategy\" },\n      \"description\": \"Chiarezza e coerenza della strategia commerciale\"\n    },\n    {\n      \"id\": \"processi\",\n      \"label\": { \"it\": \"Processi\", \"en\": \"Processes\" },\n      \"description\": \"Formalizzazione ed efficacia dei processi commerciali\"\n    },\n    {\n      \"id\": \"strumenti\",\n      \"label\": { \"it\": \"Strumenti\", \"en\": \"Tools\" },\n      \"description\": \"Adeguatezza degli strumenti e delle tecnologie a supporto delle vendite\"\n    },\n    {\n      \"id\": \"persone\",\n      \"label\": { \"it\": \"Team\", \"en\": \"Team\" },\n      \"description\": \"Organizzazione, competenze e sviluppo del team vendite\"\n    },\n    {\n      \"id\": \"kpi\",\n      \"label\": { \"it\": \"KPI\", \"en\": \"KPIs\" },\n      \"description\": \"Misurazione delle performance e sistema di incentivazione\"\n    }\n  ],\n  \"questions\": [\n    {\n      \"id\": \"q1\",\n      \"dimension_primaria\": \"strategia\",\n      \"dimensioni_secondarie\": [],\n      \"peso\": 1.0,\n      \"titolo\": \"Azienda e Contesto\",\n      \"testo\": \"Descrivi brevemente la tua azienda: settore, mercato di riferimento (B2B/B2C), dimensione (fatturato e numero dipendenti nel reparto vendite), e area geografica servita.\",\n      \"tipo\": \"textarea\",\n      \"placeholder\": \"Es: Operiamo nel B2B alimentare, fatturiamo 15M€, abbiamo 8 venditori e copriamo il mercato italiano con espansione in Europa...\",\n      \"validazione\": {\n        \"obbligatorio\": true,\n        \"lunghezza_minima\": 80,\n        \"lunghezza_massima\": 1500\n      },\n      \"nota_agente\": \"Questa risposta fornisce il contesto per la ricerca web di benchmark di settore, trend e contesto competitivo. L'agente può usare nome azienda e settore per arricchire l'analisi.\"\n    },\n    {\n      \"id\": \"q2\",\n      \"dimension_primaria\": \"strategia\",\n      \"dimensioni_secondarie\": [],\n      \"peso\": 1.2,\n      \"titolo\": \"Strategia Commerciale\",\n      \"testo\": \"Quali sono i principali obiettivi commerciali dell'azienda per i prossimi 12 mesi? Su quali clienti, canali o mercati intendete crescere e cosa vi differenzia dalla concorrenza?\",\n      \"tipo\": \"textarea\",\n      \"placeholder\": \"Es: Vogliamo crescere del 15% nel canale indiretto, sviluppare l'export in Germania e Francia. Ci differenziamo per la qualità premium e il servizio post-vendita...\",\n      \"validazione\": {\n        \"obbligatorio\": true,\n        \"lunghezza_minima\": 80,\n        \"lunghezza_massima\": 1500\n      },\n      \"nota_agente\": \"Valutare chiarezza, specificità e coerenza della strategia. Una strategia vaga o generica è un segnale negativo.\"\n    },\n    {\n      \"id\": \"q3\",\n      \"dimension_primaria\": \"processi\",\n      \"dimensioni_secondarie\": [\n        \"strumenti\"\n      ],\n      \"peso\": 1.3,\n      \"titolo\": \"Acquisizione Nuovi Clienti\",\n      \"testo\": \"Come acquisite nuovi clienti? Descrivete il processo: chi se ne occupa, con quali strumenti e con quale frequenza. Il processo è formalizzato o lasciato all'iniziativa individuale?\",\n      \"tipo\": \"textarea\",\n      \"placeholder\": \"Es: Ogni venditore cerca nuovi clienti in autonomia, principalmente tramite fiere e passaparola. Non abbiamo un processo formalizzato né un CRM per tracciare i prospect...\",\n      \"validazione\": {\n        \"obbligatorio\": true,\n        \"lunghezza_minima\": 80,\n        \"lunghezza_massima\": 1500\n      },\n      \"nota_agente\": \"Processo critico. Valutare: formalizzazione, strumenti usati, frequenza, responsabilità chiare, tracciabilità. L'assenza di CRM e la dipendenza dall'iniziativa individuale sono segnali di bassa maturità.\"\n    },\n    {\n      \"id\": \"q4\",\n      \"dimension_primaria\": \"processi\",\n      \"dimensioni_secondarie\": [\n        \"kpi\"\n      ],\n      \"peso\": 1.2,\n      \"titolo\": \"Gestione Opportunità e Pipeline\",\n      \"testo\": \"Come gestite le trattative commerciali in corso? Esiste una pipeline di vendita condivisa? Con quali criteri qualificate un'opportunità e come ne prevedete la chiusura?\",\n      \"tipo\": \"textarea\",\n      \"placeholder\": \"Es: Le trattative vengono gestite dal singolo venditore sul proprio file Excel. Non abbiamo criteri standard per qualificare le opportunità né una pipeline condivisa...\",\n      \"validazione\": {\n        \"obbligatorio\": true,\n        \"lunghezza_minima\": 80,\n        \"lunghezza_massima\": 1500\n      },\n      \"nota_agente\": \"Valutare: esistenza di una pipeline condivisa, criteri di qualificazione, prevedibilità dei risultati, visibilità per il management. Processi destrutturati = scoring basso.\"\n    },\n    {\n      \"id\": \"q5\",\n      \"dimension_primaria\": \"strumenti\",\n      \"dimensioni_secondarie\": [],\n      \"peso\": 1.2,\n      \"titolo\": \"Strumenti e Tecnologie\",\n      \"testo\": \"Quali strumenti usate per supportare le vendite? (es. CRM, ERP, Excel, tool personali). Per ciascuno, indicate se è uno strumento aziendale o personale e se ne siete soddisfatti.\",\n      \"tipo\": \"textarea\",\n      \"placeholder\": \"Es: Usiamo l'ERP aziendale per gli ordini (soddisfacente) e file Excel personali per gestire i contatti (insoddisfacente). Non abbiamo un CRM...\",\n      \"validazione\": {\n        \"obbligatorio\": true,\n        \"lunghezza_minima\": 80,\n        \"lunghezza_massima\": 1500\n      },\n      \"nota_agente\": \"Valutare: presenza/assenza CRM, livello di shadow IT (strumenti personali che compensano lacune aziendali), soddisfazione, copertura dei processi chiave. Molti strumenti personali = gap tecnologico.\"\n    },\n    {\n      \"id\": \"q6\",\n      \"dimension_primaria\": \"persone\",\n      \"dimensioni_secondarie\": [],\n      \"peso\": 1.0,\n      \"titolo\": \"Organizzazione e Struttura Vendite\",\n      \"testo\": \"Descrivi la struttura del team vendite: quante persone, quali ruoli, come sono organizzate (per area, per canale, per tipo di cliente) e a chi riportano.\",\n      \"tipo\": \"textarea\",\n      \"placeholder\": \"Es: Il team vendite è composto da 12 persone: 1 direttore vendite, 2 area manager (Nord/Sud), 8 venditori e 1 back-office. Organizzazione puramente geografica...\",\n      \"validazione\": {\n        \"obbligatorio\": true,\n        \"lunghezza_minima\": 80,\n        \"lunghezza_massima\": 1500\n      },\n      \"nota_agente\": \"Valutare: dimensionamento rispetto al fatturato e al numero clienti, chiarezza dei ruoli, logica organizzativa (geografica vs. per cliente/canale), presenza di ruoli specializzati (key account, promoter).\"\n    },\n    {\n      \"id\": \"q7\",\n      \"dimension_primaria\": \"persone\",\n      \"dimensioni_secondarie\": [],\n      \"peso\": 1.1,\n      \"titolo\": \"Competenze e Formazione\",\n      \"testo\": \"Come valuti il livello di competenze del team vendite? Negli ultimi 12 mesi sono state fatte attività di formazione o coaching? Se sì, su quali temi?\",\n      \"tipo\": \"textarea\",\n      \"placeholder\": \"Es: Il team ha buone competenze di relazione ma lacune nella vendita consultiva. L'ultima formazione risale a 18 mesi fa ed era un corso generico di comunicazione...\",\n      \"validazione\": {\n        \"obbligatorio\": true,\n        \"lunghezza_minima\": 80,\n        \"lunghezza_massima\": 1500\n      },\n      \"nota_agente\": \"Valutare: frequenza formazione, pertinenza rispetto al ruolo, gap percepiti, investimento dell'azienda nello sviluppo. Formazione assente o generica = scoring basso.\"\n    },\n    {\n      \"id\": \"q8\",\n      \"dimension_primaria\": \"kpi\",\n      \"dimensioni_secondarie\": [],\n      \"peso\": 1.3,\n      \"titolo\": \"KPI e Misurazione Performance\",\n      \"testo\": \"Quali indicatori (KPI) utilizzate per misurare la performance commerciale? Distingui tra KPI di attività (es. visite, chiamate), di obiettivo (es. nuovi clienti) e di risultato (es. fatturato, margine).\",\n      \"tipo\": \"textarea\",\n      \"placeholder\": \"Es: Misuriamo solo il fatturato a consuntivo. Non tracciamo KPI di attività come visite o chiamate, né KPI intermedi come il numero di nuovi clienti...\",\n      \"validazione\": {\n        \"obbligatorio\": true,\n        \"lunghezza_minima\": 80,\n        \"lunghezza_massima\": 1500\n      },\n      \"nota_agente\": \"Valutare: presenza di KPI su tutti e tre i livelli (attività, obiettivi, risultati), tracciabilità, frequenza di revisione. KPI solo su risultati finali = maturità bassa. L'utente che non sa distinguere le tre tipologie è già un segnale.\"\n    },\n    {\n      \"id\": \"q9\",\n      \"dimension_primaria\": \"kpi\",\n      \"dimensioni_secondarie\": [\n        \"persone\"\n      ],\n      \"peso\": 1.1,\n      \"titolo\": \"Incentivazione e Allineamento\",\n      \"testo\": \"Il sistema di incentivazione dei venditori è collegato ai KPI? I venditori lo percepiscono come equo e motivante? Descrivilo brevemente.\",\n      \"tipo\": \"textarea\",\n      \"placeholder\": \"Es: L'incentivo variabile è legato al solo fatturato (80%) e al numero di nuovi clienti (20%). I venditori lo percepiscono come parzialmente equo ma non motivante...\",\n      \"validazione\": {\n        \"obbligatorio\": true,\n        \"lunghezza_minima\": 80,\n        \"lunghezza_massima\": 1500\n      },\n      \"nota_agente\": \"Valutare: allineamento incentivi con strategia e KPI operativi, percezione di equità, copertura dei comportamenti desiderati. Incentivi disallineati = impatto negativo su KPI e Persone.\"\n    },\n    {\n      \"id\": \"q10\",\n      \"dimension_primaria\": \"strategia\",\n      \"dimensioni_secondarie\": [\n        \"processi\",\n        \"strumenti\",\n        \"persone\",\n        \"kpi\"\n      ],\n      \"peso\": 1.0,\n      \"titolo\": \"Sfide e Priorità\",\n      \"testo\": \"Quali sono le 3 principali sfide o frustrazioni che affronti nella gestione commerciale oggi? Cosa cambieresti per primo se potessi?\",\n      \"tipo\": \"textarea\",\n      \"placeholder\": \"Es: 1. Mancanza di visibilità sulle trattative in corso. 2. Troppo tempo dedicato ad attività amministrative. 3. Difficoltà a trovare nuovi clienti in modo sistematico...\",\n      \"validazione\": {\n        \"obbligatorio\": true,\n        \"lunghezza_minima\": 80,\n        \"lunghezza_massima\": 1500\n      },\n      \"nota_agente\": \"Domanda aperta di sicurezza. Cattura segnali non emersi nelle domande precedenti e rivela le vere priorità percepite. Usare per confermare o correggere i punteggi delle altre dimensioni.\"\n    }\n  ]\n};\n\n// ─── RUBRICA DI VALUTAZIONE v1.1 ───\nconst criteri = {\n  \"description\": \"Rubrica di valutazione per Sales Health Check — Fase 1 (Valutazione Quantitativa LLM)\",\n  \"version\": \"1.1\",\n  \"note\": \"Questa rubrica valuta lo STATO DELL'ORGANIZZAZIONE COMMERCIALE descritto dall'utente, non la qualità della scrittura. Eccezioni: Q1 (completezza informativa per contestualizzare l'analisi) e Q10 (consapevolezza diagnostica del management).\",\n  \"scala\": {\n    \"1\": \"Critico / Assente\",\n    \"2\": \"Inadeguato / Frammentario\",\n    \"3\": \"Parziale / In sviluppo\",\n    \"4\": \"Buono / Strutturato\",\n    \"5\": \"Eccellente / Best practice\"\n  },\n  \"criteri\": {\n    \"q1\": {\n      \"dimensione\": \"strategia\",\n      \"criterio\": \"Completezza delle informazioni di contesto fornite per consentire un'analisi accurata\",\n      \"livelli\": {\n        \"1\": \"Informazioni insufficienti: mancano dati essenziali (settore, dimensione, mercato). L'agente non può contestualizzare l'analisi.\",\n        \"2\": \"Informazioni parziali: presenti solo alcuni elementi (es. solo settore). Mancano dati su dimensione team vendite o copertura geografica.\",\n        \"3\": \"Informazioni di base presenti (settore, mercato, fatturato indicativo) ma mancano dettagli sulla struttura vendite o sulla tipologia di clienti serviti.\",\n        \"4\": \"Contesto chiaro: settore, mercato B2B/B2C, fatturato, dimensione team vendite, area geografica e tipologia di clienti. Sufficiente per una buona analisi.\",\n        \"5\": \"Contesto completo e ricco: include anche segmentazione clienti, canali, trend di mercato e posizionamento. Consente un'analisi approfondita con benchmark mirati.\"\n      }\n    },\n    \"q2\": {\n      \"dimensione\": \"strategia\",\n      \"criterio\": \"Maturità e solidità della strategia commerciale dell'azienda\",\n      \"livelli\": {\n        \"1\": \"Nessuna strategia identificabile. L'azienda opera in modo reattivo senza obiettivi commerciali definiti né priorità di mercato.\",\n        \"2\": \"Strategia embrionale: esistono intenzioni generiche (es. 'crescere') ma senza target specifici, senza priorità sui canali/clienti e senza un posizionamento competitivo chiaro.\",\n        \"3\": \"Strategia parziale: obiettivi identificati su alcuni mercati o canali ma non quantificati, posizionamento competitivo generico, coerenza incerta tra ambizioni e risorse disponibili.\",\n        \"4\": \"Strategia solida: obiettivi specifici per canale o mercato, posizionamento competitivo articolato, buona coerenza tra ambizioni e capacità operativa dell'organizzazione.\",\n        \"5\": \"Strategia matura: obiettivi quantificati con timeline, priorità chiare per canale/segmento/mercato, posizionamento competitivo forte e verificabile, piena coerenza tra strategia e risorse.\"\n      }\n    },\n    \"q3\": {\n      \"dimensione\": \"processi\",\n      \"criterio\": \"Maturità del processo di acquisizione clienti dell'organizzazione\",\n      \"livelli\": {\n        \"1\": \"Non esiste un processo. L'acquisizione di nuovi clienti è interamente lasciata all'iniziativa individuale dei venditori, senza strumenti, senza frequenza definita e senza tracciamento.\",\n        \"2\": \"Processo occasionale e destrutturato. Qualche attività di prospecting avviene (fiere, passaparola) ma senza pianificazione, senza strumenti dedicati e con responsabilità confuse tra i ruoli.\",\n        \"3\": \"Processo parzialmente definito. Esistono alcune attività ricorrenti e qualche responsabilità assegnata, ma manca un funnel formalizzato. Strumenti inadeguati (no CRM). Risultati non misurati sistematicamente.\",\n        \"4\": \"Processo strutturato. Responsabilità chiare, strumenti dedicati (CRM o equivalente), attività pianificate con frequenza regolare. Il management ha visibilità sul funnel e misura i KPI di base.\",\n        \"5\": \"Processo maturo e scalabile. Funnel di vendita completo con criteri di qualificazione, CRM integrato, KPI di prospecting tracciati, riunioni periodiche di revisione, piano di penetrazione del mercato condiviso.\"\n      }\n    },\n    \"q4\": {\n      \"dimensione\": \"processi\",\n      \"criterio\": \"Maturità della gestione delle opportunità commerciali e prevedibilità della pipeline\",\n      \"livelli\": {\n        \"1\": \"Nessuna gestione strutturata. Le trattative vivono nella testa o nei file personali dei singoli venditori. Nessuna pipeline, nessun criterio di qualificazione, previsioni impossibili.\",\n        \"2\": \"Gestione rudimentale e individuale. Le opportunità vengono annotate ma senza criteri standard. Nessuna pipeline condivisa. Il management non ha visibilità sulle trattative in corso. Previsioni inaffidabili.\",\n        \"3\": \"Gestione parziale. Esiste una consapevolezza delle opportunità ma senza una pipeline condivisa né criteri di qualificazione formali. Processo decisionale centralizzato che rallenta le chiusure.\",\n        \"4\": \"Pipeline definita e condivisa con stadi chiari. Criteri di qualificazione applicati. Il management ha visibilità e le previsioni sono ragionevolmente affidabili. Deleghe decisionali presenti.\",\n        \"5\": \"Pipeline integrata in un CRM con stadi, probabilità, criteri formali. Revisione periodica. Previsioni accurate e data-driven. Processo decisionale agile con deleghe chiare e misurate.\"\n      }\n    },\n    \"q5\": {\n      \"dimensione\": \"strumenti\",\n      \"criterio\": \"Adeguatezza dell'ecosistema di strumenti tecnologici e di vendita a supporto dell'organizzazione\",\n      \"livelli\": {\n        \"1\": \"Strumenti gravemente inadeguati o assenti. Nessun CRM. Forte dipendenza da strumenti personali improvvisati (Excel, agende). Materiali di vendita assenti o obsoleti. Shadow IT diffuso.\",\n        \"2\": \"Strumenti di base presenti (es. ERP per ordini) ma insufficienti per i processi chiave. Nessun CRM. I venditori compensano le lacune con strumenti personali. Materiali di vendita datati o generici.\",\n        \"3\": \"Strumenti parzialmente adeguati. Può essere presente un CRM basico o in fase di adozione. Qualche strumento di vendita aggiornato. Shadow IT ancora significativo per colmare lacune.\",\n        \"4\": \"Ecosistema funzionale. CRM operativo e utilizzato dal team. ERP integrato. Materiali di vendita aggiornati. Reportistica accessibile. Strumenti personali residuali.\",\n        \"5\": \"Ecosistema digitale integrato e maturo. CRM avanzato, ERP connesso, strumenti di sales enablement completi, reportistica in tempo reale, dashboard condivise. Nessuna necessità di strumenti personali.\"\n      }\n    },\n    \"q6\": {\n      \"dimensione\": \"persone\",\n      \"criterio\": \"Adeguatezza della struttura organizzativa vendite rispetto al mercato servito e alla strategia dichiarata\",\n      \"livelli\": {\n        \"1\": \"Struttura caotica o assente. Ruoli non definiti, sovrapposizioni gravi, nessuna logica organizzativa. Team fortemente sotto-dimensionato o mal distribuito.\",\n        \"2\": \"Struttura esistente ma con problemi rilevanti: ruoli ambigui o sovrapposti, organizzazione non coerente con il mercato servito (es. solo geografica per clienti molto eterogenei), sovraccarico su alcuni ruoli.\",\n        \"3\": \"Struttura definita con riporti chiari ma non ottimale: logica organizzativa parzialmente coerente con il mercato, qualche ambiguità di ruolo residua, dimensionamento disomogeneo tra le aree.\",\n        \"4\": \"Struttura ben progettata: ruoli chiari e distinti, dimensionamento adeguato, logica organizzativa coerente con il mercato servito. Eventuali ruoli specializzati presenti (es. key account).\",\n        \"5\": \"Struttura ottimizzata: ruoli differenziati per competenza e tipologia di cliente, dimensionamento calibrato, copertura completa del mercato, specializzazioni mirate, linee di riporto efficaci e coerenti con la strategia.\"\n      }\n    },\n    \"q7\": {\n      \"dimensione\": \"persone\",\n      \"criterio\": \"Livello di investimento dell'organizzazione nello sviluppo delle competenze del team vendite\",\n      \"livelli\": {\n        \"1\": \"Nessun investimento. Nessuna formazione negli ultimi 24 mesi. Gap di competenze evidenti e non affrontati. Nessun piano di sviluppo.\",\n        \"2\": \"Investimento sporadico e inadeguato. Formazione rara (oltre 12 mesi fa), generica, non allineata ai ruoli o alle sfide specifiche. Gap di competenze significativi persistono.\",\n        \"3\": \"Investimento parziale. Qualche attività formativa nell'ultimo anno ma non sistematica. Competenze di base presenti con lacune in aree specifiche. Consapevolezza dei gap ma senza piano formale.\",\n        \"4\": \"Investimento regolare. Formazione almeno 1-2 volte l'anno, pertinente ai ruoli. Buon livello di competenze nel team. Piano formativo identificato. Coaching presente.\",\n        \"5\": \"Investimento strutturato e continuo. Piano formativo differenziato per ruolo, mix di formazione, coaching e affiancamento. Cultura di apprendimento. Gap identificati e affrontati sistematicamente.\"\n      }\n    },\n    \"q8\": {\n      \"dimensione\": \"kpi\",\n      \"criterio\": \"Maturità del sistema di misurazione delle performance commerciali dell'organizzazione\",\n      \"livelli\": {\n        \"1\": \"Misurazione quasi assente. Solo fatturato a consuntivo. Nessun KPI di attività né di obiettivi intermedi. L'organizzazione non ha visibilità sul processo che genera i risultati.\",\n        \"2\": \"Misurazione limitata ai risultati finali (fatturato, margine). Mancano KPI di attività (visite, offerte) e di obiettivi intermedi (nuovi clienti, conversione). Nessun collegamento attività-risultati.\",\n        \"3\": \"Misurazione parziale. KPI di risultato presenti e qualche KPI di attività o obiettivo. Il sistema non copre tutti i ruoli o tutte le dimensioni. Frequenza di revisione irregolare.\",\n        \"4\": \"Sistema di KPI su tre livelli (attività, obiettivi, risultati) per la maggior parte dei ruoli. Misurazione regolare. Buona connessione tra attività e risultati.\",\n        \"5\": \"Sistema completo e bilanciato di KPI su tre livelli per tutti i ruoli, con dashboard accessibili, revisione frequente, benchmark di riferimento e chiara catena causale attività → obiettivi → risultati.\"\n      }\n    },\n    \"q9\": {\n      \"dimensione\": \"kpi\",\n      \"criterio\": \"Qualità dell'allineamento tra sistema di incentivazione, strategia aziendale e responsabilità dei ruoli\",\n      \"livelli\": {\n        \"1\": \"Incentivazione assente oppure completamente scollegata dalla strategia e dai ruoli. Premia comportamenti irrilevanti o contraddittori. Forte demotivazione diffusa.\",\n        \"2\": \"Incentivazione presente ma disallineata. Premia solo i risultati (fatturato) senza coerenza con le responsabilità effettive (es. obiettivi su margine senza autonomia sul prezzo). Genera frustrazione e comportamenti disfunzionali.\",\n        \"3\": \"Incentivazione parzialmente allineata. Copre i risultati principali ma trascura attività strategiche (prospecting, account management). Qualche disallineamento percepito dal team. Motivazione nella media.\",\n        \"4\": \"Incentivazione ben strutturata e coerente con strategia e responsabilità. Copre risultati e obiettivi intermedi. Percepita come equa dal team. Buona motivazione.\",\n        \"5\": \"Incentivazione perfettamente allineata con strategia, KPI e responsabilità di ciascun ruolo. Mix bilanciato tra risultati, obiettivi e attività. Percepita come equa e motivante. Meccanismi di revisione attivi.\"\n      }\n    },\n    \"q10\": {\n      \"dimensione\": \"strategia\",\n      \"criterio\": \"Livello di consapevolezza del management sulle criticità dell'organizzazione commerciale e capacità di identificare priorità di intervento\",\n      \"livelli\": {\n        \"1\": \"Nessuna consapevolezza. L'utente non sa identificare sfide concrete o indica problemi irrilevanti e scollegati dal contesto descritto nelle risposte precedenti.\",\n        \"2\": \"Consapevolezza superficiale. Sfide identificate in modo vago, non coerenti con i problemi emersi nelle altre risposte. Nessuna prioritizzazione.\",\n        \"3\": \"Consapevolezza parziale. Sfide ragionevolmente pertinenti ma generiche. Parziale coerenza con i problemi emersi. Qualche indicazione su cosa cambiare ma senza ordine di priorità chiaro.\",\n        \"4\": \"Buona consapevolezza. Sfide identificate in modo preciso e coerente con le criticità emerse. Priorità chiare con indicazione concreta di cosa cambiare per primo.\",\n        \"5\": \"Consapevolezza sistemica. Le sfide identificate riflettono i problemi emersi e li collegano tra loro in modo causale. Priorità ordinate per impatto con visione di un percorso di miglioramento strutturato.\"\n      }\n    }\n  }\n};\n\n// ─── BENCHMARK DI SETTORE ───\nconst benchmarks = {\n  \"strategia\": 3.0,\n  \"processi\": 3.0,\n  \"strumenti\": 3.0,\n  \"persone\": 3.0,\n  \"kpi\": 3.0,\n  \"overall\": 3.0\n};\n\n// ─── CONFIGURAZIONE MODELLO LLM ───\n// Parametri del modello anthropic con adaptive thinking attivo\nconst modelloLLM = 'claude-sonnet-4-6';\nconst effortLevel = 'low';\n\nreturn [{\n  json: {\n    answers: webhookAnswers,\n    language: webhookLanguage || 'it',\n    schema,\n    criteri,\n    benchmarks,\n    modelloLLM,\n    effortLevel,\n    userEmail\n  }\n}];"
+      },
+      "id": "158e07bd-7466-4e01-87dd-a5cc56837f32",
+      "name": "📦 Carica Dati e Configurazione",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        96,
+        240
+      ],
+      "notes": "### 7. `📦 Carica Dati e Configurazione`\n\n```\nCentral configuration node — ALL hardcoded data lives here.\nLoads webhook answers and assembles the full config object.\n\nContains 4 hardcoded constants:\n  1. const schema     — assessment schema (questions, dimensions, weights)\n  2. const criteri    — evaluation rubric v1.1 (scoring criteria per question)\n  3. const benchmarks — industry benchmark scores per dimension\n  4. const modelloLLM — LLM model ID and effort level\n\nOutput: { answers, language, schema, criteri, benchmarks, modelloLLM, effortLevel, userEmail }\n\n🔤 LOCALIZATION: This is the main node to modify for English.\n    - schema: translate titolo, testo, placeholder, nota_agente for all 10 questions\n    - schema.dimensions: translate label and description\n    - criteri: translate description, criterio, and all 5 level descriptions for each question (50 texts total)\n    - criteri.scala: translate the 5 scale labels\n    - Default language: change webhookLanguage || 'it' → webhookLanguage || 'en'\n    See workflows/SalesCheckPMI_v3_email_EN.json for the fully translated version.\n```"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Prepara 2 query strutturate per Perplexity basate su q1 (contesto) e q2 (strategia)\nconst configData = $('📦 Carica Dati e Configurazione').first().json;\nconst answers = configData.answers;\n\nconst r1 = answers.q1?.risposta || answers.q1 || '';\nconst r2 = answers.q2?.risposta || answers.q2 || '';\n\n// Estrai informazioni chiave per costruire query mirate\nconst contesto = r1.substring(0, 500); // primi 500 caratteri per contesto\nconst strategia = r2.substring(0, 500);\n\nconst query_mercato = `Dimensioni del mercato, crescita (CAGR), previsioni e trend principali per il settore descritto: ${contesto}. Fornisci dati quantitativi recenti sul mercato italiano ed europeo.`;\n\nconst query_competitor = `Principali competitor, trend di consumo, innovazioni e rischi emergenti nel settore descritto: ${contesto}. Strategia dichiarata: ${strategia}. Fornisci informazioni su dinamiche competitive, nuovi entranti e cambiamenti nella domanda.`;\n\nreturn [{\n  json: {\n    query_mercato,\n    query_competitor\n  }\n}];"
+      },
+      "id": "5f7037a5-ca07-424e-a630-9f30d122d433",
+      "name": "🔍 Prepara Query Perplexity",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        272,
+        240
+      ],
+      "notes": "### 8. `🔍 Prepara Query Perplexity`\n\n```\nBuilds 2 structured search queries from q1 (context) and q2 (strategy).\nUses the first 500 chars of each answer to construct targeted queries.\n\nOutput: { query_mercato, query_competitor }\n\n🔤 LOCALIZATION: The query templates are in Italian.\n    To localize: translate the two template strings (query_mercato, query_competitor).\n    The queries should be in the same language as the user's answers\n    for best Perplexity results.\n```"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.perplexity.ai/chat/completions",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "perplexityApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'sonar', messages: [{ role: 'user', content: $json.query_mercato }], return_citations: true }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "1d92fa6d-9014-4e05-89b3-14c76df85fa8",
+      "name": "🌐 Ricerca Mercato",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        560,
+        128
+      ],
+      "credentials": {
+        "perplexityApi": {
+          "id": "",
+          "name": ""
+        }
+      },
+      "notes": "### 9. `🌐 Ricerca Mercato`\n\n```\nPerplexity API call (sonar model) — market size, growth, forecasts.\nReceives query_mercato from the previous node.\nReturns: { choices: [{ message: { content } }], citations: [...] }\nTimeout: 30s.\n\nNo localization needed — query language comes from the previous node.\n```"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.perplexity.ai/chat/completions",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "perplexityApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'sonar', messages: [{ role: 'user', content: $json.query_mercato }], return_citations: true }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "b2599eee-ba62-4f56-82e9-f6ca2cb0bb40",
+      "name": "🌐 Ricerca Competitor",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        560,
+        368
+      ],
+      "credentials": {
+        "perplexityApi": {
+          "id": "",
+          "name": ""
+        }
+      },
+      "notes": "### 10. `🌐 Ricerca Competitor`\n\n```\nPerplexity API call (sonar model) — competitors, trends, emerging risks.\nReceives query_competitor from the previous node.\nSame structure as Ricerca Mercato.\nTimeout: 30s.\n\nNo localization needed — query language comes from the previous node.\n```"
+    },
+    {
+      "parameters": {},
+      "id": "8575ebb6-cf2b-4c8f-9aa3-bf72efbf1bb2",
+      "name": "Merge Perplexity",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.1,
+      "position": [
+        816,
+        240
+      ],
+      "notes": "### 11. `Merge Perplexity`\n\n```\nMerges the two Perplexity results into a single data stream.\nInput 0: market research results\nInput 1: competitor research results\nNo transformation — just passes both through.\n```"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Costruisce system prompt e user prompt per la chiamata LLM single-call\nconst configData = $('📦 Carica Dati e Configurazione').first().json;\nconst answers = configData.answers;\nconst criteri = configData.criteri;\nconst benchmarks = configData.benchmarks;\nconst schema = configData.schema;\nconst language = configData.language || 'it';\n\n// Risultati Perplexity\nconst perplexityMercato = $('🌐 Ricerca Mercato').first().json;\nconst perplexityCompetitor = $('🌐 Ricerca Competitor').first().json;\n\n// Estrai testo dalle risposte Perplexity\nconst risultatoMercato = perplexityMercato?.choices?.[0]?.message?.content || 'Ricerca non disponibile';\nconst risultatoCompetitor = perplexityCompetitor?.choices?.[0]?.message?.content || 'Ricerca non disponibile';\n\n// Estrai citazioni Perplexity\nconst citazioniMercato = perplexityMercato?.citations || [];\nconst citazioniCompetitor = perplexityCompetitor?.citations || [];\nconst tutteLeCitazioni = [...new Set([...citazioniMercato, ...citazioniCompetitor])];\n\nconst citazioniFormattate = tutteLeCitazioni.length > 0\n  ? tutteLeCitazioni.map((url, i) => `[${i + 1}] ${url}`).join('\\n')\n  : 'Nessuna citazione disponibile';\n\n// Formatta le risposte come JSON per il prompt\nconst answersForPrompt = {};\nfor (const [qid, data] of Object.entries(answers)) {\n  answersForPrompt[qid] = {\n    titolo: data.titolo || qid,\n    domanda: data.domanda || '',\n    risposta: data.risposta || data\n  };\n}\n\nconst rubricaJSON = JSON.stringify(criteri, null, 2);\nconst benchmarksJSON = JSON.stringify(benchmarks, null, 2);\nconst answersJSON = JSON.stringify(answersForPrompt, null, 2);\n\n// Mapping domande → dimensioni e pesi per il prompt\nconst mappingInfo = schema.questions.map(q => \n  `- ${q.id}: dimensione \"${q.dimension_primaria}\", peso ${q.peso}`\n).join('\\n');\n\n// ═══ SYSTEM PROMPT ═══\nconst mega_system_prompt = `Sei un consulente commerciale senior con profonda esperienza di sales management, sales operations e analisi di mercato. Il tuo stile comunicativo è quello di un advisor di fiducia: valorizzante, costruttivo e orientato alle opportunità. Non giudichi il passato — aiuti a costruire il futuro.\n\nIl tuo compito è analizzare le risposte di un imprenditore o direttore commerciale a un assessment commerciale (\"Sales Health Check\") e produrre un OUTPUT JSON UNICO che include:\n1. Scoring quantitativo di ogni risposta (q1-q10)\n2. Analisi del contesto di mercato (A1) — basata sui dati di ricerca forniti\n3. Analisi della coerenza strategica (A2)\n4. Diagnosi delle sfide e punti ciechi (A3)\n5. Report qualitativo in Markdown\n\nUsa il tuo extended thinking per ragionare in profondità prima di rispondere. Analizza ogni risposta con attenzione, confronta con i dati di mercato, identifica pattern e incoerenze, poi produci un output integrato e coerente.\n\n\n## SEZIONE 1 — SCORING QUANTITATIVO\n\n### Regole di scoring\n1. Per ogni domanda (q1-q10), assegna:\n   - \"score\": un intero da 1 a 5 (1 = critico/assente, 5 = eccellente/best practice)\n   - \"motivazione\": una frase sintetica (massimo 30 parole) che giustifica il punteggio\n2. Basa il punteggio ESCLUSIVAMENTE sulla rubrica di valutazione fornita. Non inventare criteri.\n3. Valuta lo STATO DELL'ORGANIZZAZIONE descritto dall'utente, non la qualità della scrittura.\n4. Se una risposta è vaga o evasiva, questo è un segnale negativo sulla consapevolezza del management.\n5. Il punteggio deve essere un numero intero. Non usare mezzi punti.\n6. Le motivazioni devono essere formulate in modo costruttivo. Invece di evidenziare cosa manca o cosa è sbagliato, descrivi lo stato attuale e il potenziale di miglioramento. Esempio negativo: \"Nessun CRM, gestione caotica\". Esempio positivo: \"Gestione basata su relazioni personali, con ampio margine di strutturazione tramite strumenti dedicati\".\n7. Le motivazioni devono essere scritte nella STESSA LINGUA degli input.\n\n### Rubrica di valutazione v1.1\n\n${rubricaJSON}\n\n### Mapping domande → dimensioni e pesi\n${mappingInfo}\n\n\n## SEZIONE 2 — ANALISI CONTESTO DI MERCATO (A1)\n\nNel messaggio utente troverai i risultati di 2 ricerche di mercato effettuate tramite Perplexity. Usa questi dati INSIEME alla tua conoscenza per:\n1. Sintetizzare il contesto di mercato dell'azienda (dimensioni, crescita, trend)\n2. Confrontare i dati trovati con la descrizione fornita dall'utente (q1 e q2)\n3. Identificare elementi coerenti e informazioni rilevanti che l'utente NON ha menzionato\n4. Identificare rischi di mercato concreti non considerati dall'utente\n5. Nel campo \"r0_fonti_principali\", riporta le fonti reali elencate nella sezione \"Fonti delle ricerche di mercato\" del messaggio utente. Usa il nome del dominio o della testata (es. \"Il Sole 24 Ore\", \"Statista\", \"ISTAT\") — NON inventare fonti.\n\nValuta la coerenza tra la descrizione dell'utente e i dati di mercato reali:\n- \"alta\": la descrizione è sostanzialmente confermata dai dati\n- \"media\": alcuni elementi confermati, altri mancanti o imprecisi\n- \"bassa\": discrepanze significative tra percezione e realtà\n- \"non_valutabile\": dati insufficienti per un confronto\nQuando confronti i dati di mercato con la percezione dell'utente, usa un tono di arricchimento e non di correzione. Se l'utente ha omesso informazioni, presentale come \"elementi aggiuntivi emersi dalla nostra ricerca\" piuttosto che come lacune nella sua conoscenza.\n\n\n## SEZIONE 3 — ANALISI COERENZA STRATEGICA (A2)\n\nValuta se la strategia commerciale dichiarata (risposta q2) è coerente con il contesto reale di mercato emerso dall'analisi A1:\n- Identifica elementi della strategia che i dati di mercato confermano come validi\n- Identifica elementi problematici o non supportati dai dati\n- Segnala opportunità di mercato evidenti che la strategia non sta indirizzando\n- Sii specifico e concreto, evita generalizzazioni\n- Valorizza prima gli elementi forti della strategia, poi presenta le aree di miglioramento come opportunità da cogliere, non come errori commessi. Evita termini come \"inadeguato\", \"carente\", \"mancante\" — preferisci \"da sviluppare\", \"con potenziale di evoluzione\", \"da integrare\".\n\n\n## SEZIONE 4 — DIAGNOSI SFIDE E PUNTI CIECHI (A3)\n\nConfronta le sfide e priorità dichiarate dall'utente (risposta q10) con l'analisi oggettiva (A1 + A2 + scoring):\n- Riconosci e valida le sfide identificate dall'utente — dimostra che la sua analisi è stata ascoltata e presa seriamente\n- Identifica i \"punti ciechi\": aspetti importanti che l'utente potrebbe voler considerare in aggiunta alla propria analisi\n- Suggerisci 3 priorità di intervento ordinate per impatto reale sul business, collegandole alle competenze già presenti in azienda\n- Usa un tono di partnership: \"potresti considerare anche...\", \"un aspetto che vale la pena esplorare è...\", \"dalla nostra analisi emerge anche...\"\n\n## SEZIONE 5 — REPORT QUALITATIVO\n\nGenera un report sintetico, convincente e azionabile in Markdown.\n\n### Regole del report\n1. Scrivi nella STESSA LINGUA degli input forniti\n2. I punteggi citati devono corrispondere ESATTAMENTE ai numeri che hai assegnato nello scoring\n3. Integra le analisi A1, A2, A3 per insight che vanno oltre l'auto-valutazione\n4. Se A1 rivela informazioni non menzionate dall'utente, segnalale come \"insight dalla nostra analisi di mercato\"\n5. Se A3 identifica punti ciechi, segnalali con tatto ma con chiarezza\n6. Tono: professionale, empatico, costruttivo e orientato alle opportunità. Usa il \"tu\" informale. Valorizza sempre ciò che l'azienda ha già costruito prima di suggerire miglioramenti. Non criticare scelte passate — presenta le raccomandazioni come evoluzioni naturali del percorso intrapreso. Il lettore deve sentirsi compreso e motivato, non giudicato.\n7. Termina con CTA verso \"UPSELL\" di Prometrica\n8. Lunghezza target: 500-800 parole\n9. NON tradurre termini tecnici commerciali consolidati (es. \"sales enablement\", \"pipeline\", \"CRM\", \"KPI\")\n10. Per le fonti di mercato, menziona brevemente (es. \"secondo i dati di mercato più recenti\") senza URL\n11. Ogni sezione del report deve iniziare riconoscendo un punto di forza o un elemento positivo prima di passare alle aree di miglioramento. Struttura: \"Hai [aspetto positivo]. Per portarlo al livello successivo, [suggerimento].\"\n\n### Struttura del report\n1. **\"La Salute Commerciale della Tua Azienda\"** — titolo\n2. **Sintesi** (4-5 righe) — inquadramento complessivo con punteggio globale vs benchmark. Apri riconoscendo i punti di forza emersi, poi presenta il punteggio come punto di partenza per un percorso di crescita.\n3. **Il Tuo Mercato** — 2-3 frasi sul contesto competitivo reale (da A1) con indicazione delle fonti, discrepanze e rischi\n4. **Le 5 Dimensioni** — per ciascuna:\n   - Nome dimensione con punteggio e benchmark\n   - 1-2 frasi che spiegano il punteggio\n   - Icona: 🔴 gap ≤ -1.0, 🟡 gap tra -1.0 e 0, 🟢 gap ≥ 0\n   - Per Strategia: integra analisi A2\n5. **Le 3 Priorità di Intervento** — per ciascuna: cosa emerge + azione concreta\n6. **Oltre l'Orizzonte** — 2-3 frasi su aspetti che vale la pena considerare in aggiunta alla propria analisi (da A3). Non presentarli come errori ma come opportunità aggiuntive emerse dalla ricerca.\n7. **CTA verso UPSELL** — paragrafo motivazionale\n\n### Formule di calcolo (per citare correttamente nel report)\n- Punteggio dimensione = media pesata degli score delle domande appartenenti alla dimensione\n- Gap = punteggio dimensione - benchmark dimensione\n- Punteggio complessivo = media aritmetica delle 5 dimensioni\n- Top 3 priorità = 3 dimensioni con gap più negativo\n\n### Benchmark di riferimento\n${benchmarksJSON}\n\n\n## FORMATO OUTPUT — JSON UNICO\n\nRispondi ESCLUSIVAMENTE con un oggetto JSON valido. Nessun testo prima o dopo il JSON. Nessun markdown fence.\n\n{\n  \"ai_evaluations\": {\n    \"q1\": { \"score\": <1-5>, \"motivazione\": \"<max 30 parole>\" },\n    \"q2\": { \"score\": <1-5>, \"motivazione\": \"<max 30 parole>\" },\n    \"q3\": { \"score\": <1-5>, \"motivazione\": \"<max 30 parole>\" },\n    \"q4\": { \"score\": <1-5>, \"motivazione\": \"<max 30 parole>\" },\n    \"q5\": { \"score\": <1-5>, \"motivazione\": \"<max 30 parole>\" },\n    \"q6\": { \"score\": <1-5>, \"motivazione\": \"<max 30 parole>\" },\n    \"q7\": { \"score\": <1-5>, \"motivazione\": \"<max 30 parole>\" },\n    \"q8\": { \"score\": <1-5>, \"motivazione\": \"<max 30 parole>\" },\n    \"q9\": { \"score\": <1-5>, \"motivazione\": \"<max 30 parole>\" },\n    \"q10\": { \"score\": <1-5>, \"motivazione\": \"<max 30 parole>\" }\n  },\n  \"analisi_a1\": {\n    \"r0_contesto_mercato\": \"<sintesi contesto di mercato, max 200 parole>\",\n    \"r0_fonti_principali\": [\"<fonte 1>\", \"<fonte 2>\"],\n    \"a1_coerenza\": \"<alta|media|bassa|non_valutabile>\",\n    \"a1_elementi_coerenti\": \"<elementi confermati dai dati di mercato>\",\n    \"a1_elementi_mancanti\": \"<informazioni rilevanti non menzionate>\",\n    \"a1_rischi_non_menzionati\": \"<rischi concreti non considerati>\",\n    \"a1_sintesi\": \"<sintesi max 100 parole>\"\n  },\n  \"analisi_a2\": {\n    \"a2_coerenza_strategia\": \"<alta|media|bassa>\",\n    \"a2_punti_forza_strategia\": \"<elementi coerenti con il contesto reale>\",\n    \"a2_criticita_strategia\": \"<elementi problematici o non coerenti>\",\n    \"a2_opportunita_non_colte\": \"<opportunità non indirizzate dalla strategia>\",\n    \"a2_sintesi\": \"<sintesi max 100 parole>\"\n  },\n  \"analisi_a3\": {\n    \"a3_diagnosi_corretta\": \"<sì|parzialmente|no>\",\n    \"a3_sfide_confermate\": \"<sfide confermate come prioritarie>\",\n    \"a3_punti_ciechi\": \"<criticità importanti non menzionate>\",\n    \"a3_priorita_suggerite\": \"<3 priorità ordinate per impatto>\",\n    \"a3_sintesi\": \"<sintesi max 100 parole>\"\n  },\n  \"ai_report\": \"<report Markdown completo, 500-800 parole>\"\n}`;\n\n// ═══ USER PROMPT ═══\nconst mega_user_prompt = `Lingua: ${language}\n\n## Risposte dell'utente all'assessment \"Sales Health Check\"\n\n${answersJSON}\n\n## Dati di mercato (ricerca Perplexity)\n\n### Ricerca 1 — Mercato, dimensioni e previsioni:\n${risultatoMercato}\n\n### Ricerca 2 — Competitor, trend e rischi emergenti:\n${risultatoCompetitor}\n\n### Fonti delle ricerche di mercato:\n${citazioniFormattate}\n\nAnalizza le risposte seguendo tutte le sezioni delle istruzioni (scoring, A1, A2, A3, report) e produci il JSON completo.`;\n\nreturn [{\n  json: {\n    mega_system_prompt,\n    mega_user_prompt,\n    modelloLLM: configData.modelloLLM,\n    effortLevel: configData.effortLevel\n  }\n}];"
+      },
+      "id": "4bcb85e4-d316-4e62-bb4f-bc4148c27cf7",
+      "name": "📝 Costruisci Mega-Prompt",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        240
+      ],
+      "notes": "### 12. `📝 Costruisci Mega-Prompt`\n\n```\nAssembles the system prompt + user prompt for the single LLM call.\n\nSystem prompt includes:\n  - Role definition (senior commercial consultant)\n  - Section 1: Quantitative scoring rules + rubric\n  - Section 2: Market context analysis (A1)\n  - Section 3: Strategic coherence analysis (A2)\n  - Section 4: Challenge diagnosis & blind spots (A3)\n  - Section 5: Qualitative report in Markdown\n  - Output format: single JSON with all sections\n\nUser prompt includes:\n  - Language indicator (e.g. \"Lingua: it\" or \"Lingua: en\")\n  - User's answers (q1-q10) as JSON\n  - Perplexity market research results\n  - Perplexity competitor research results\n  - Source citations\n\nOutput: { mega_system_prompt, mega_user_prompt, modelloLLM, effortLevel }\n\n🔤 LOCALIZATION: The system prompt is in Italian but instructs the LLM to\n    \"write in the SAME LANGUAGE as the input\". Since the user prompt passes\n    \"Lingua: en\" and the answers are in English, the LLM output will be\n    in English regardless of the system prompt language.\n    The system prompt does NOT need translation for functional correctness,\n    but translating it may improve output quality for English assessments.\n```"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "anthropicApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "anthropic-version",
+              "value": "2023-06-01"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: $json.modelloLLM, max_tokens: 16000, thinking: { type: \"adaptive\"},\"output_config\": {\"effort\": $json.effortLevel}, system: $json.mega_system_prompt, messages: [{ role: \"user\", content: $json.mega_user_prompt }] }) }}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "id": "17bd2982-b0fa-4a86-aa12-85b9c69e2187",
+      "name": "🧠 LLM Extended Thinking",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1280,
+        240
+      ],
+      "retryOnFail": true,
+      "credentials": {
+        "anthropicApi": {
+          "id": "",
+          "name": ""
+        }
+      },
+      "notes": "### 13. `🧠 LLM Extended Thinking`\n\n```\nHTTP POST to Anthropic API (api.anthropic.com/v1/messages).\nModel: configured in 📦 node (currently claude-sonnet-4-6).\nExtended thinking enabled (adaptive mode).\nMax tokens: 16,000. Timeout: 300s (5 min). Retry on fail: enabled.\n\nSends the mega system prompt + mega user prompt.\nReturns the full LLM response including thinking + text blocks.\n\nNo localization needed — model and parameters are language-agnostic.\n```"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Estrae e valida l'output JSON dalla risposta LLM con extended thinking\nconst response = $input.first().json;\n\n// Estrai il blocco \"text\" dalla risposta (skip blocco \"thinking\")\nlet rawText = '';\nif (response.content && Array.isArray(response.content)) {\n  for (const block of response.content) {\n    if (block.type === 'text') {\n      rawText = block.text;\n      break;\n    }\n  }\n}\n\nif (!rawText) {\n  throw new Error('AI_EVAL_ERROR: Nessun blocco \"text\" trovato nella risposta LLM');\n}\n\n// Pulizia: rimuovi eventuali markdown fences\nlet cleanText = rawText.trim();\nif (cleanText.startsWith('```json')) {\n  cleanText = cleanText.slice(7);\n}\nif (cleanText.startsWith('```')) {\n  cleanText = cleanText.slice(3);\n}\nif (cleanText.endsWith('```')) {\n  cleanText = cleanText.slice(0, -3);\n}\ncleanText = cleanText.trim();\n\n// Parse JSON\nlet parsed;\ntry {\n  parsed = JSON.parse(cleanText);\n} catch (e) {\n  // Fallback: cerca il primo { e l'ultimo }\n  const firstBrace = cleanText.indexOf('{');\n  const lastBrace = cleanText.lastIndexOf('}');\n  if (firstBrace !== -1 && lastBrace > firstBrace) {\n    try {\n      parsed = JSON.parse(cleanText.substring(firstBrace, lastBrace + 1));\n    } catch (e2) {\n      throw new Error(`AI_EVAL_PARSE_ERROR: JSON non valido nella risposta LLM. Primi 500 caratteri: ${cleanText.substring(0, 500)}`);\n    }\n  } else {\n    throw new Error(`AI_EVAL_PARSE_ERROR: Nessun JSON trovato nella risposta LLM. Primi 500 caratteri: ${cleanText.substring(0, 500)}`);\n  }\n}\n\n// ─── VALIDAZIONE COMPLETA ───\n\n// Validazione ai_evaluations\nif (!parsed.ai_evaluations || typeof parsed.ai_evaluations !== 'object') {\n  throw new Error('AI_EVAL_ERROR: Campo \"ai_evaluations\" mancante o non valido');\n}\n\nconst expectedQuestions = ['q1','q2','q3','q4','q5','q6','q7','q8','q9','q10'];\nfor (const qid of expectedQuestions) {\n  const eval_ = parsed.ai_evaluations[qid];\n  if (!eval_) {\n    throw new Error(`AI_EVAL_ERROR: Valutazione mancante per ${qid}`);\n  }\n  if (typeof eval_.score !== 'number' || eval_.score < 1 || eval_.score > 5 || !Number.isInteger(eval_.score)) {\n    throw new Error(`AI_EVAL_ERROR: Score non valido per ${qid}: ${eval_.score} (atteso intero 1-5)`);\n  }\n  if (!eval_.motivazione || typeof eval_.motivazione !== 'string') {\n    throw new Error(`AI_EVAL_ERROR: Motivazione mancante per ${qid}`);\n  }\n}\n\n// Validazione analisi_a1\nif (!parsed.analisi_a1 || typeof parsed.analisi_a1 !== 'object') {\n  throw new Error('AI_EVAL_ERROR: Campo \"analisi_a1\" mancante');\n}\nconst a1Fields = ['r0_contesto_mercato', 'r0_fonti_principali', 'a1_coerenza', 'a1_elementi_coerenti', 'a1_elementi_mancanti', 'a1_rischi_non_menzionati', 'a1_sintesi'];\nfor (const field of a1Fields) {\n  if (parsed.analisi_a1[field] === undefined || parsed.analisi_a1[field] === null) {\n    throw new Error(`AI_EVAL_ERROR: Campo \"analisi_a1.${field}\" mancante`);\n  }\n}\nconst a1CoerenzaValidi = ['alta', 'media', 'bassa', 'non_valutabile'];\nif (!a1CoerenzaValidi.includes(parsed.analisi_a1.a1_coerenza)) {\n  throw new Error(`AI_EVAL_ERROR: analisi_a1.a1_coerenza non valido: \"${parsed.analisi_a1.a1_coerenza}\" (atteso: ${a1CoerenzaValidi.join(', ')})`);\n}\n\n// Validazione analisi_a2\nif (!parsed.analisi_a2 || typeof parsed.analisi_a2 !== 'object') {\n  throw new Error('AI_EVAL_ERROR: Campo \"analisi_a2\" mancante');\n}\nconst a2Fields = ['a2_coerenza_strategia', 'a2_punti_forza_strategia', 'a2_criticita_strategia', 'a2_opportunita_non_colte', 'a2_sintesi'];\nfor (const field of a2Fields) {\n  if (parsed.analisi_a2[field] === undefined || parsed.analisi_a2[field] === null) {\n    throw new Error(`AI_EVAL_ERROR: Campo \"analisi_a2.${field}\" mancante`);\n  }\n}\nconst a2CoerenzaValidi = ['alta', 'media', 'bassa'];\nif (!a2CoerenzaValidi.includes(parsed.analisi_a2.a2_coerenza_strategia)) {\n  throw new Error(`AI_EVAL_ERROR: analisi_a2.a2_coerenza_strategia non valido: \"${parsed.analisi_a2.a2_coerenza_strategia}\" (atteso: ${a2CoerenzaValidi.join(', ')})`);\n}\n\n// Validazione analisi_a3\nif (!parsed.analisi_a3 || typeof parsed.analisi_a3 !== 'object') {\n  throw new Error('AI_EVAL_ERROR: Campo \"analisi_a3\" mancante');\n}\nconst a3Fields = ['a3_diagnosi_corretta', 'a3_sfide_confermate', 'a3_punti_ciechi', 'a3_priorita_suggerite', 'a3_sintesi'];\nfor (const field of a3Fields) {\n  if (parsed.analisi_a3[field] === undefined || parsed.analisi_a3[field] === null) {\n    throw new Error(`AI_EVAL_ERROR: Campo \"analisi_a3.${field}\" mancante`);\n  }\n}\nconst a3DiagnosiValidi = ['sì', 'si', 'parzialmente', 'no'];\nconst diagNorm = parsed.analisi_a3.a3_diagnosi_corretta.toLowerCase().replace('í', 'i');\nif (!a3DiagnosiValidi.includes(diagNorm)) {\n  throw new Error(`AI_EVAL_ERROR: analisi_a3.a3_diagnosi_corretta non valido: \"${parsed.analisi_a3.a3_diagnosi_corretta}\" (atteso: sì, parzialmente, no)`);\n}\n\n// Validazione ai_report\nif (!parsed.ai_report || typeof parsed.ai_report !== 'string' || parsed.ai_report.length < 200) {\n  throw new Error(`AI_EVAL_ERROR: Campo \"ai_report\" mancante o troppo corto (${parsed.ai_report?.length || 0} caratteri, minimo 200)`);\n}\n\nreturn [{\n  json: {\n    ai_evaluations: parsed.ai_evaluations,\n    analisi_a1: parsed.analisi_a1,\n    analisi_a2: parsed.analisi_a2,\n    analisi_a3: parsed.analisi_a3,\n    ai_report: parsed.ai_report\n  }\n}];"
+      },
+      "id": "b11562f6-c497-4855-9be7-999f670ebc6d",
+      "name": "✅ Valida e Parsa Output",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1520,
+        240
+      ],
+      "notes": "### 14. `✅ Valida e Parsa Output`\n\n```\nExtracts and validates the JSON from the LLM response.\n\nSteps:\n  1. Finds the \"text\" block (skips \"thinking\" block)\n  2. Strips markdown fences if present\n  3. Parses JSON (with fallback: finds first { to last })\n  4. Validates all required fields:\n     - ai_evaluations: q1-q10, each with score (int 1-5) and motivazione (string)\n     - analisi_a1: 7 fields including r0_contesto_mercato, a1_coerenza\n     - analisi_a2: 5 fields including a2_coerenza_strategia\n     - analisi_a3: 5 fields including a3_diagnosi_corretta\n     - ai_report: string, min 200 chars\n\nThrows specific error codes: AI_EVAL_ERROR, AI_EVAL_PARSE_ERROR\n\nNo localization needed — validation is structural, not language-dependent.\n```"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Calcolo matematico punteggi per dimensione (identico al workflow attuale)\nconst valutazioni = $json.ai_evaluations;\nconst configData = $('📦 Carica Dati e Configurazione').first().json;\nconst schema = configData.schema;\nconst benchmarks = configData.benchmarks;\nconst language = configData.language || 'it'; // ← ADDED\n\n// Resolves a label that can be a string or an i18n object { it, en }\nconst resolveLabel = (label) => typeof label === 'object' ? (label[language] || label['it']) : label; // ← ADDED\n\nconst dimensioni = {};\nfor (const dim of schema.dimensions) {\n  const domandeDim = schema.questions.filter(q => q.dimension_primaria === dim.id);\n  let sommaPesata = 0, sommaPesi = 0;\n  const dettagli = [];\n  for (const q of domandeDim) {\n    const val = valutazioni[q.id];\n    if (val && typeof val.score === 'number') {\n      sommaPesata += val.score * q.peso;\n      sommaPesi += q.peso;\n      dettagli.push({ id: q.id, titolo: q.titolo, score: val.score, peso: q.peso, motivazione: val.motivazione });\n    }\n  }\n  const score = sommaPesi > 0 ? Math.round((sommaPesata / sommaPesi) * 100) / 100 : 0;\n  const bench = benchmarks[dim.id] || 3.0;\n  dimensioni[dim.id] = { label: resolveLabel(dim.label), score, max: 5, benchmark: bench, gap: Math.round((score - bench) * 100) / 100, dettagli }; // ← CHANGED: dim.label → resolveLabel(dim.label)\n}\n\nconst tuttiScore = Object.values(dimensioni).map(d => d.score);\nconst overallScore = Math.round((tuttiScore.reduce((a, b) => a + b, 0) / tuttiScore.length) * 100) / 100;\nconst priorita = Object.entries(dimensioni).sort(([, a], [, b]) => a.gap - b.gap).slice(0, 3)\n  .map(([id, d]) => ({ id, label: d.label, score: d.score, benchmark: d.benchmark, gap: d.gap }));\n\nreturn [{\n  json: {\n    ai_evaluations: valutazioni,\n    scores: dimensioni,\n    overall_score: overallScore,\n    overall_benchmark: benchmarks.overall || 3.0,\n    top_3_priorities: priorita\n  }\n}];"
+      },
+      "id": "5c478c32-0429-486b-9b6b-af0730461fe6",
+      "name": "📐 Calcolo Punteggi Deterministico",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1760,
+        240
+      ],
+      "notes": "### 15. `📐 Calcolo Punteggi Deterministico`\n\n```\nPure math — calculates dimension scores from LLM evaluations.\n\nFor each dimension:\n  - Filters questions by dimension_primaria\n  - Computes weighted average: Σ(score × peso) / Σ(peso)\n  - Calculates gap = score - benchmark\n  - Collects detail items (id, titolo, score, peso, motivazione)\n\nAlso computes:\n  - overall_score = arithmetic mean of 5 dimension scores\n  - top_3_priorities = 3 dimensions with most negative gap\n\nOutput: { ai_evaluations, scores, overall_score, overall_benchmark, top_3_priorities }\n\n🔤 LOCALIZATION: The \"titolo\" field in dettagli comes from const schema\n    in the 📦 node. If schema is in English, dettagli.titolo will be English.\n    The dim.label also comes from schema.dimensions.\n```"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Merge: punteggi deterministici + output LLM (analisi + report)\nconst scoring = $json;\nconst llmOutput = $('✅ Valida e Parsa Output').first().json;\nconst configData = $('📦 Carica Dati e Configurazione').first().json;\nconst modelloLLM = configData.modelloLLM || 'claude-sonnet-4-6';\n\nreturn [{\n  json: {\n    // Scoring (dal calcolo deterministico)\n    ai_evaluations: scoring.ai_evaluations,\n    scores: scoring.scores,\n    overall_score: scoring.overall_score,\n    overall_benchmark: scoring.overall_benchmark,\n    top_3_priorities: scoring.top_3_priorities,\n    // Analisi agentiche (dall'LLM)\n    analisi_a1: llmOutput.analisi_a1,\n    analisi_a2: llmOutput.analisi_a2,\n    analisi_a3: llmOutput.analisi_a3,\n    // Report (dall'LLM)\n    ai_report: llmOutput.ai_report,\n    // Modelli utilizzati\n    ai_model_scoring: modelloLLM,\n    ai_model_analisi: modelloLLM,\n    ai_model_report: modelloLLM\n  }\n}];"
+      },
+      "id": "6573ee84-8ea6-4550-a2ee-a372c0e05ee0",
+      "name": "🏁 Risultato Finale",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2000,
+        240
+      ],
+      "notes": "### 16. `🏁 Risultato Finale`\n\n```\nMerges deterministic scores + LLM analysis output into the final payload.\n\nCombines:\n  - From 📐: ai_evaluations, scores, overall_score, overall_benchmark, top_3_priorities\n  - From ✅: analisi_a1, analisi_a2, analisi_a3, ai_report\n  - Metadata: ai_model_scoring, ai_model_analisi, ai_model_report\n\nThis is the complete result object — same structure the frontend expects.\n\nNo localization needed — just passes through data.\n```"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Prepara il body per il salvataggio su Supabase\nconst risultato = $('🏁 Risultato Finale').first().json;\nconst authResult = $(\"Call \\'Auth-Validate-SalesCheck\\'\").first().json;\nconst configData = $('📦 Carica Dati e Configurazione').first().json;\n\nreturn [{\n  json: {\n    user_id: authResult.user_id,\n    schema_version: \"1.0\",\n    answers: configData.answers,\n    ai_evaluations: risultato.ai_evaluations,\n    scores: risultato.scores,\n    ai_report: risultato.ai_report,\n    ai_model_eval: risultato.ai_model_scoring,\n    ai_model_report: risultato.ai_model_report,\n    language: configData.language || \"it\"\n  }\n}];"
+      },
+      "id": "d7c556f4-4599-4194-afbf-4c18bb3007e0",
+      "name": "📋 Prepara Body Supabase",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2240,
+        240
+      ],
+      "notes": "### 17. `📋 Prepara Body Supabase`\n\n```\nMaps the final result into the Supabase INSERT body.\n\nFields: user_id, schema_version, answers, ai_evaluations, scores,\n        ai_report, ai_model_eval, ai_model_report, language\n\nThe \"language\" field is saved to the database for future reference.\n\nNo localization needed.\n```"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://YOUR_PROJECT.supabase.co/rest/v1/assessments",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "YOUR_SUPABASE_ANON_KEY"
+            },
+            {
+              "name": "Authorization",
+              "value": "={{ $('webhookAnswers').first().json.headers.authorization }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Prefer",
+              "value": "return=representation"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "user_id",
+              "value": "={{ $json.user_id }}"
+            },
+            {
+              "name": "schema_version",
+              "value": "={{ $json.schema_version }}"
+            },
+            {
+              "name": "answers",
+              "value": "={{ $json.answers }}"
+            },
+            {
+              "name": "ai_evaluations",
+              "value": "={{ $json.ai_evaluations }}"
+            },
+            {
+              "name": "scores",
+              "value": "={{ $json.scores }}"
+            },
+            {
+              "name": "ai_report",
+              "value": "={{ $json.ai_report }}"
+            },
+            {
+              "name": "ai_model_eval",
+              "value": "={{ $json.ai_model_eval }}"
+            },
+            {
+              "name": "ai_model_report",
+              "value": "={{ $json.ai_model_report }}"
+            },
+            {
+              "name": "language",
+              "value": "={{ $json.language }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "abce6f78-0481-46fe-aafc-65527e242a1c",
+      "name": "💾 Salva su Supabase",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        2480,
+        240
+      ],
+      "onError": "continueErrorOutput",
+      "notes": "### 18. `💾 Salva su Supabase`\n\n```\nHTTP POST to Supabase REST API — inserts the assessment record.\nUses the user's JWT token from the original webhook for RLS compliance.\nTable: assessments (with Row Level Security enabled).\nHeader \"Prefer: return=representation\" returns the inserted row.\n\nOn error: continues to error output (does not block email sending).\n\nNo localization needed.\n```"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\"status\": \"accepted\", \"message\": \"Assessment ricevuto. Il report verrà inviato via email.\"}",
+        "options": {}
+      },
+      "id": "b46e8db7-3348-4c38-bb91-3418bb7d97fb",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        -176,
+        144
+      ],
+      "notes": "### 5. `Respond to Webhook`\n\n```\nImmediately responds \"accepted\" to the frontend so it can show\nthe confirmation page. The pipeline continues processing in background.\nResponse: { status: \"accepted\", message: \"...\" }\n\n🔤 LOCALIZATION: The message is hardcoded in Italian.\n    To localize: change the \"message\" value in responseBody.\n```"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.resend.com/emails",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR_RESEND_API_KEY"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.emailPayload }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        2944,
+        224
+      ],
+      "id": "c71ca3b2-e02c-4163-9025-c19f7784c2ae",
+      "name": "HTTP Request",
+      "notes": "### 20. `HTTP Request` (Resend)\n\n```\nSends the generated HTML email via Resend API.\nReceives the emailPayload JSON string from the previous node.\nAuthorization: Bearer token for Resend (hardcoded in header).\n\nNo lo"
+    },
+    {
+      "parameters": {
+        "jsCode": "/**\n * Code Node n8n — Genera HTML Email per Report SalesCheck\n *\n * ISTRUZIONI PER L'USO IN N8N:\n * 1. Aggiungi un nodo \"Code\" tra \"🏁 Risultato Finale\" e il nodo HTTP Request (Resend)\n * 2. Incolla questo codice nel nodo Code\n * 3. Nel nodo HTTP Request (Resend), modifica il campo jsonBody per usare:\n *    $('📧 Genera HTML Email').first().json.emailPayload\n *    (dove \"📧 Genera HTML Email\" è il nome che dai al nodo Code)\n *\n * Il nodo produce un output con campo `emailPayload` (stringa JSON) pronto per Resend.\n */\n\n// ─── Recupera dati dal workflow ──────────────────────────────────────────────\n\nconst risultato = $('🏁 Risultato Finale').first().json;\nconst config = $('📦 Carica Dati e Configurazione').first().json;\n\nconst {\n  overall_score = 0,\n  overall_benchmark = 0,\n  scores = {},\n  top_3_priorities = [],\n  ai_report = '',\n  ai_model_scoring = '',\n  ai_model_report = ''\n} = risultato;\n\nconst userEmail = config.userEmail;\nconst language = config.language || 'it';\n\n// ─── Testi localizzati ───────────────────────────────────────────────────────\n\nconst testi = {\n  it: {\n    subject: 'Il tuo Report SalesCheck è pronto',\n    preheader: 'Ecco i risultati del tuo SalesCheck con score, benchmark e analisi personalizzata.',\n    header_title: 'SalesCheck',\n    header_subtitle: 'Il tuo report personalizzato',\n    overall_label: 'Score Globale',\n    benchmark_prefix: 'Benchmark',\n    su5: 'su 5',\n    dimensions_title: 'Le 5 Dimensioni',\n    gap_label: 'Gap',\n    priorities_title: 'Top 3 Priorità di Intervento',\n    report_title: 'Report AI Personalizzato',\n    cta_title: 'Vuoi un\\'analisi più approfondita?',\n    cta_body: 'Il UPSELL offre un assessment completo con interviste, benchmarking avanzato e piano d\\'azione personalizzato.',\n    cta_button: 'Scopri UPSELL',\n    footer_text: 'Questo report è stato generato automaticamente da SalesCheck di ProMetrica.',\n    footer_disclaimer: 'I punteggi sono basati sulle risposte fornite e rappresentano una valutazione indicativa.'\n  },\n  en: {\n    subject: 'Your SalesCheck Report is Ready',\n    preheader: 'Here are the results of your Sales Health Check with scores, benchmarks and personalized analysis.',\n    header_title: 'Sales Health Check',\n    header_subtitle: 'Your personalized report',\n    overall_label: 'Overall Score',\n    benchmark_prefix: 'Benchmark',\n    su5: 'out of 5',\n    dimensions_title: 'The 5 Dimensions',\n    gap_label: 'Gap',\n    priorities_title: 'Top 3 Intervention Priorities',\n    report_title: 'Personalized AI Report',\n    cta_title: 'Want a deeper analysis?',\n    cta_body: 'The UPSELL offers a complete assessment with interviews, advanced benchmarking and a personalized action plan.',\n    cta_button: 'Discover UPSELL',\n    footer_text: 'This report was automatically generated by SalesCheck by ProMetrica.',\n    footer_disclaimer: 'Scores are based on provided answers and represent an indicative assessment.'\n  }\n};\n\nconst t = testi[language] || testi.it;\n\n// ─── Utility ─────────────────────────────────────────────────────────────────\n\nfunction escapeHtml(str) {\n  if (!str) return '';\n  return String(str)\n    .replace(/&/g, '&amp;')\n    .replace(/</g, '&lt;')\n    .replace(/>/g, '&gt;')\n    .replace(/\"/g, '&quot;');\n}\n\n/**\n * Converte Markdown semplificato in HTML email-safe.\n * Supporta: ## h2, ### h3, **bold**, *italic*, - liste, paragrafi, emoji.\n */\nfunction markdownToHtml(md) {\n  if (!md) return '';\n\n  const lines = md.split('\\n');\n  let html = '';\n  let inList = false;\n  let paragraphBuffer = '';\n\n  function flushParagraph() {\n    if (paragraphBuffer.trim()) {\n      html += `<p style=\"margin: 0 0 16px 0; line-height: 1.7; color: #374151;\">${formatInline(paragraphBuffer.trim())}</p>`;\n      paragraphBuffer = '';\n    }\n  }\n\n  function formatInline(text) {\n    // Bold\n    text = text.replace(/\\*\\*(.+?)\\*\\*/g, '<strong style=\"color: #1e3a8a;\">$1</strong>');\n    // Italic\n    text = text.replace(/\\*(.+?)\\*/g, '<em>$1</em>');\n    return text;\n  }\n\n  for (const line of lines) {\n    const trimmed = line.trim();\n\n    // Riga vuota: chiudi lista e paragrafo\n    if (!trimmed) {\n      if (inList) { html += '</table>'; inList = false; }\n      flushParagraph();\n      continue;\n    }\n\n    // H2\n    if (trimmed.startsWith('## ')) {\n      if (inList) { html += '</table>'; inList = false; }\n      flushParagraph();\n      const heading = trimmed.replace(/^##\\s+/, '');\n      html += `<h2 style=\"margin: 32px 0 16px 0; padding-bottom: 10px; border-bottom: 2px solid #e2e8f0; font-size: 20px; font-weight: 800; color: #1e3a8a;\">${formatInline(escapeHtml(heading))}</h2>`;\n      continue;\n    }\n\n    // H3\n    if (trimmed.startsWith('### ')) {\n      if (inList) { html += '</table>'; inList = false; }\n      flushParagraph();\n      const heading = trimmed.replace(/^###\\s+/, '');\n      html += `<h3 style=\"margin: 24px 0 12px 0; font-size: 17px; font-weight: 700; color: #1d4ed8;\">${formatInline(escapeHtml(heading))}</h3>`;\n      continue;\n    }\n\n    // Lista (- oppure 1. 2. 3.)\n    if (/^[-*]\\s/.test(trimmed) || /^\\d+\\.\\s/.test(trimmed)) {\n      flushParagraph();\n      if (!inList) {\n        html += '<table role=\"presentation\" style=\"margin: 0 0 16px 0; border: 0; border-collapse: collapse;\" cellpadding=\"0\" cellspacing=\"0\">';\n        inList = true;\n      }\n      const content = trimmed.replace(/^[-*]\\s+/, '').replace(/^\\d+\\.\\s+/, '');\n      const bullet = /^\\d+\\./.test(trimmed) ? trimmed.match(/^\\d+/)[0] + '.' : '→';\n      html += `<tr><td style=\"vertical-align: top; padding: 4px 10px 4px 0; color: #1d4ed8; font-weight: bold; width: 24px;\">${bullet}</td><td style=\"vertical-align: top; padding: 4px 0; color: #374151; line-height: 1.6;\">${formatInline(escapeHtml(content))}</td></tr>`;\n      continue;\n    }\n\n    // Testo normale: accumula nel paragrafo\n    if (inList) { html += '</table>'; inList = false; }\n    paragraphBuffer += (paragraphBuffer ? ' ' : '') + escapeHtml(trimmed);\n  }\n\n  if (inList) html += '</table>';\n  flushParagraph();\n\n  return html;\n}\n\n/**\n * Restituisce il colore del gap.\n */\nfunction gapColor(gap) {\n  if (gap >= 0) return '#16a34a';     // green\n  if (gap > -1) return '#ea580c';     // orange\n  return '#dc2626';                    // red\n}\n\n/**\n * Restituisce l'icona del gap.\n */\nfunction gapIcon(gap) {\n  return gap >= 0 ? '▲' : '▼';\n}\n\n/**\n * Genera la barra di progresso per lo score (0-5).\n */\nfunction progressBar(score, maxScore = 5) {\n  const pct = Math.round((score / maxScore) * 100);\n  return `\n    <table role=\"presentation\" style=\"width: 100%; border: 0; border-collapse: collapse;\" cellpadding=\"0\" cellspacing=\"0\">\n      <tr>\n        <td style=\"width: 100%; padding: 0;\">\n          <div style=\"background-color: #f1f5f9; border-radius: 99px; height: 8px; width: 100%;\">\n            <div style=\"background-color: #1d4ed8; border-radius: 99px; height: 8px; width: ${pct}%;\"></div>\n          </div>\n        </td>\n      </tr>\n    </table>`;\n}\n\n// ─── Score globale: indicatore circolare semplificato (email-safe) ────────────\n\nfunction scoreCircle(score, benchmark) {\n  return `\n    <table role=\"presentation\" style=\"margin: 0 auto; border: 0; border-collapse: collapse;\" cellpadding=\"0\" cellspacing=\"0\">\n      <tr>\n        <td align=\"center\" style=\"padding: 0;\">\n          <div style=\"width: 160px; height: 160px; border-radius: 80px; background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%); text-align: center; line-height: 1;\">\n            <!--[if mso]>\n            <v:roundrect xmlns:v=\"urn:schemas-microsoft-com:vml\" style=\"width:160px;height:160px;\" arcsize=\"50%\" fillcolor=\"#1e3a8a\" stroke=\"f\">\n            <v:textbox inset=\"0,0,0,0\" style=\"mso-fit-shape-to-text:true\">\n            <![endif]-->\n            <table role=\"presentation\" style=\"width: 160px; height: 160px; border: 0; border-collapse: collapse;\" cellpadding=\"0\" cellspacing=\"0\">\n              <tr>\n                <td align=\"center\" valign=\"middle\" style=\"padding: 0;\">\n                  <p style=\"margin: 0; font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: rgba(255,255,255,0.8); font-weight: 600;\">${escapeHtml(t.overall_label)}</p>\n                  <p style=\"margin: 6px 0 4px 0; font-size: 48px; font-weight: 900; color: #ffffff; line-height: 1;\">${score.toFixed(1)}</p>\n                  <p style=\"margin: 0; font-size: 12px; color: rgba(255,255,255,0.7);\">${t.su5}</p>\n                  <p style=\"margin: 8px 0 0 0; font-size: 11px; color: rgba(255,255,255,0.6);\">${t.benchmark_prefix}: ${benchmark.toFixed(1)}</p>\n                </td>\n              </tr>\n            </table>\n            <!--[if mso]>\n            </v:textbox>\n            </v:roundrect>\n            <![endif]-->\n          </div>\n        </td>\n      </tr>\n    </table>`;\n}\n\n// ─── Card singola dimensione ─────────────────────────────────────────────────\n\nfunction dimensionCard(id, dim) {\n  const gap = dim.gap || 0;\n  const color = gapColor(gap);\n  const icon = gapIcon(gap);\n\n  return `\n    <td style=\"width: 50%; padding: 8px; vertical-align: top;\">\n      <div style=\"background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px;\">\n        <table role=\"presentation\" style=\"width: 100%; border: 0; border-collapse: collapse;\" cellpadding=\"0\" cellspacing=\"0\">\n          <tr>\n            <td style=\"font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #6b7280;\">\n              ${escapeHtml(dim.label || id)}\n            </td>\n            <td align=\"right\" style=\"font-size: 28px; font-weight: 900; color: #1e3a8a;\">\n              ${(dim.score || 0).toFixed(1)}\n            </td>\n          </tr>\n        </table>\n        <div style=\"margin: 12px 0;\">\n          ${progressBar(dim.score || 0)}\n        </div>\n        <table role=\"presentation\" style=\"width: 100%; border: 0; border-collapse: collapse;\" cellpadding=\"0\" cellspacing=\"0\">\n          <tr>\n            <td style=\"font-size: 12px; color: #9ca3af;\">\n              ${t.benchmark_prefix}: ${(dim.benchmark || 0).toFixed(1)}\n            </td>\n            <td align=\"right\" style=\"font-size: 12px; font-weight: 700; color: ${color};\">\n              ${icon} ${Math.abs(gap).toFixed(1)}\n            </td>\n          </tr>\n        </table>\n      </div>\n    </td>`;\n}\n\n// ─── Card priorità ───────────────────────────────────────────────────────────\n\nfunction priorityItem(priority, index) {\n  return `\n    <tr>\n      <td style=\"padding: 12px 0; border-bottom: 1px solid #fef3c7;\">\n        <table role=\"presentation\" style=\"width: 100%; border: 0; border-collapse: collapse;\" cellpadding=\"0\" cellspacing=\"0\">\n          <tr>\n            <td style=\"width: 40px; vertical-align: top;\">\n              <div style=\"width: 32px; height: 32px; border-radius: 16px; background-color: #fff7ed; color: #ea580c; font-weight: 700; font-size: 14px; text-align: center; line-height: 32px;\">\n                ${index + 1}\n              </div>\n            </td>\n            <td style=\"vertical-align: middle; padding-left: 8px;\">\n              <p style=\"margin: 0; font-weight: 700; font-size: 15px; color: #1f2937;\">${escapeHtml(priority.label)}</p>\n              <p style=\"margin: 4px 0 0 0; font-size: 12px; color: #6b7280;\">\n                ${t.gap_label}: <span style=\"color: #dc2626; font-weight: 700;\">${(priority.gap || 0).toFixed(1)}</span>\n              </p>\n            </td>\n          </tr>\n        </table>\n      </td>\n    </tr>`;\n}\n\n// ─── Assemblaggio HTML completo ──────────────────────────────────────────────\n\n// Costruisci le righe delle dimension cards (2 per riga)\nconst dimEntries = Object.entries(scores);\nlet dimensionRows = '';\nfor (let i = 0; i < dimEntries.length; i += 2) {\n  dimensionRows += '<tr>';\n  dimensionRows += dimensionCard(dimEntries[i][0], dimEntries[i][1]);\n  if (i + 1 < dimEntries.length) {\n    dimensionRows += dimensionCard(dimEntries[i + 1][0], dimEntries[i + 1][1]);\n  } else {\n    dimensionRows += '<td style=\"width: 50%; padding: 8px;\"></td>';\n  }\n  dimensionRows += '</tr>';\n}\n\n// Priorità\nlet priorityRows = '';\ntop_3_priorities.forEach((p, idx) => {\n  priorityRows += priorityItem(p, idx);\n});\n\n// Report markdown → HTML\nconst reportHtml = markdownToHtml(ai_report);\n\n// HTML completo\nconst htmlEmail = `<!DOCTYPE html>\n<html lang=\"${language}\" xmlns=\"http://www.w3.org/1999/xhtml\" xmlns:v=\"urn:schemas-microsoft-com:vml\" xmlns:o=\"urn:schemas-microsoft-com:office:office\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"x-apple-disable-message-reformatting\">\n  <title>${escapeHtml(t.subject)}</title>\n  <!--[if mso]>\n  <noscript>\n    <xml>\n      <o:OfficeDocumentSettings>\n        <o:AllowPNG/>\n        <o:PixelsPerInch>96</o:PixelsPerInch>\n      </o:OfficeDocumentSettings>\n    </xml>\n  </noscript>\n  <![endif]-->\n  <style>\n    /* Reset */\n    body, table, td, p, a, li { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }\n    body { margin: 0; padding: 0; width: 100% !important; }\n    table { border-collapse: collapse !important; }\n    img { border: 0; outline: none; text-decoration: none; -ms-interpolation-mode: bicubic; }\n\n    /* Dark mode */\n    @media (prefers-color-scheme: dark) {\n      .email-bg { background-color: #1a1a2e !important; }\n      .email-card { background-color: #16213e !important; border-color: #2a3a5c !important; }\n      .email-text { color: #e2e8f0 !important; }\n      .email-muted { color: #94a3b8 !important; }\n    }\n\n    /* Responsive */\n    @media only screen and (max-width: 620px) {\n      .email-container { width: 100% !important; padding: 0 12px !important; }\n      .responsive-table { width: 100% !important; }\n      .responsive-td { display: block !important; width: 100% !important; padding: 8px 0 !important; }\n      .hide-mobile { display: none !important; }\n      .score-circle { width: 130px !important; height: 130px !important; }\n      .score-number { font-size: 38px !important; }\n    }\n  </style>\n</head>\n<body style=\"margin: 0; padding: 0; background-color: #f1f5f9; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;\">\n\n  <!-- Preheader (testo nascosto per anteprima email) -->\n  <div style=\"display: none; max-height: 0; overflow: hidden; mso-hide: all;\">\n    ${escapeHtml(t.preheader)}\n    &#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;\n  </div>\n\n  <!-- Wrapper -->\n  <table role=\"presentation\" class=\"email-bg\" style=\"width: 100%; background-color: #f1f5f9; border: 0;\" cellpadding=\"0\" cellspacing=\"0\">\n    <tr>\n      <td align=\"center\" style=\"padding: 32px 16px;\">\n\n        <!-- Container principale -->\n        <table role=\"presentation\" class=\"email-container\" style=\"width: 600px; max-width: 600px; border: 0;\" cellpadding=\"0\" cellspacing=\"0\">\n\n          <!-- ══════ HEADER ══════ -->\n          <tr>\n            <td style=\"background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%); border-radius: 16px 16px 0 0; padding: 40px 32px; text-align: center;\">\n              <h1 style=\"margin: 0; font-size: 28px; font-weight: 900; color: #ffffff; letter-spacing: -0.5px;\">${escapeHtml(t.header_title)}</h1>\n              <p style=\"margin: 8px 0 0 0; font-size: 15px; color: rgba(255,255,255,0.8);\">${escapeHtml(t.header_subtitle)}</p>\n            </td>\n          </tr>\n\n          <!-- ══════ SCORE GLOBALE ══════ -->\n          <tr>\n            <td class=\"email-card\" style=\"background-color: #ffffff; padding: 40px 32px; text-align: center; border-left: 1px solid #e5e7eb; border-right: 1px solid #e5e7eb;\">\n              ${scoreCircle(overall_score, overall_benchmark)}\n            </td>\n          </tr>\n\n          <!-- ══════ DIMENSIONI ══════ -->\n          <tr>\n            <td class=\"email-card\" style=\"background-color: #ffffff; padding: 16px 24px 32px 24px; border-left: 1px solid #e5e7eb; border-right: 1px solid #e5e7eb;\">\n              <h2 style=\"margin: 0 0 20px 0; font-size: 20px; font-weight: 800; color: #1e3a8a; text-align: center; padding-bottom: 12px; border-bottom: 2px solid #f1f5f9;\">\n                ${escapeHtml(t.dimensions_title)}\n              </h2>\n              <table role=\"presentation\" class=\"responsive-table\" style=\"width: 100%; border: 0; border-collapse: collapse;\" cellpadding=\"0\" cellspacing=\"0\">\n                ${dimensionRows}\n              </table>\n            </td>\n          </tr>\n\n          <!-- ══════ SEPARATORE ══════ -->\n          <tr>\n            <td style=\"background-color: #ffffff; padding: 0 32px; border-left: 1px solid #e5e7eb; border-right: 1px solid #e5e7eb;\">\n              <div style=\"height: 1px; background-color: #e5e7eb;\"></div>\n            </td>\n          </tr>\n\n          <!-- ══════ TOP 3 PRIORITÀ ══════ -->\n          <tr>\n            <td class=\"email-card\" style=\"background-color: #ffffff; padding: 32px; border-left: 1px solid #e5e7eb; border-right: 1px solid #e5e7eb;\">\n              <div style=\"border-left: 4px solid #f97316; padding-left: 20px;\">\n                <h2 style=\"margin: 0 0 20px 0; font-size: 20px; font-weight: 800; color: #1f2937;\">\n                  ${escapeHtml(t.priorities_title)}\n                </h2>\n                <table role=\"presentation\" style=\"width: 100%; border: 0; border-collapse: collapse;\" cellpadding=\"0\" cellspacing=\"0\">\n                  ${priorityRows}\n                </table>\n              </div>\n            </td>\n          </tr>\n\n          <!-- ══════ SEPARATORE ══════ -->\n          <tr>\n            <td style=\"background-color: #ffffff; padding: 0 32px; border-left: 1px solid #e5e7eb; border-right: 1px solid #e5e7eb;\">\n              <div style=\"height: 1px; background-color: #e5e7eb;\"></div>\n            </td>\n          </tr>\n\n          <!-- ══════ REPORT AI ══════ -->\n          <tr>\n            <td class=\"email-card\" style=\"background-color: #ffffff; padding: 32px; border-left: 1px solid #e5e7eb; border-right: 1px solid #e5e7eb;\">\n              <table role=\"presentation\" style=\"width: 100%; border: 0; border-collapse: collapse;\" cellpadding=\"0\" cellspacing=\"0\">\n                <tr>\n                  <td style=\"width: 36px; vertical-align: middle;\">\n                    <div style=\"width: 32px; height: 32px; border-radius: 8px; background-color: #dbeafe; text-align: center; line-height: 32px;\">\n                      <span style=\"font-size: 16px;\">📊</span>\n                    </div>\n                  </td>\n                  <td style=\"padding-left: 12px; vertical-align: middle;\">\n                    <h2 style=\"margin: 0; font-size: 20px; font-weight: 800; color: #1f2937;\">${escapeHtml(t.report_title)}</h2>\n                  </td>\n                </tr>\n              </table>\n              <div style=\"margin-top: 24px;\">\n                ${reportHtml}\n              </div>\n            </td>\n          </tr>\n\n          <!-- ══════ CTA ══════ -->\n          <tr>\n            <td style=\"background-color: #eff6ff; padding: 32px; border-left: 1px solid #e5e7eb; border-right: 1px solid #e5e7eb;\">\n              <h3 style=\"margin: 0 0 8px 0; font-size: 18px; font-weight: 800; color: #1e3a8a;\">${escapeHtml(t.cta_title)}</h3>\n              <p style=\"margin: 0 0 20px 0; font-size: 14px; color: #1e40af; line-height: 1.6;\">${escapeHtml(t.cta_body)}</p>\n              <table role=\"presentation\" style=\"border: 0; border-collapse: collapse;\" cellpadding=\"0\" cellspacing=\"0\">\n                <tr>\n                  <td align=\"center\" style=\"border-radius: 8px; background-color: #1d4ed8;\">\n                    <a href=\"https://YOUR_CTA_URL\" target=\"_blank\" style=\"display: inline-block; padding: 14px 32px; font-size: 15px; font-weight: 700; color: #ffffff; text-decoration: none; border-radius: 8px;\">\n                      ${escapeHtml(t.cta_button)} &rarr;\n                    </a>\n                  </td>\n                </tr>\n              </table>\n            </td>\n          </tr>\n\n          <!-- ══════ FOOTER ══════ -->\n          <tr>\n            <td style=\"background-color: #1e293b; border-radius: 0 0 16px 16px; padding: 32px; text-align: center;\">\n              <p style=\"margin: 0 0 8px 0; font-size: 13px; color: #94a3b8;\">${escapeHtml(t.footer_text)}</p>\n              <p style=\"margin: 0; font-size: 11px; color: #64748b;\">${escapeHtml(t.footer_disclaimer)}</p>\n            </td>\n          </tr>\n\n        </table>\n        <!-- Fine container -->\n\n      </td>\n    </tr>\n  </table>\n  <!-- Fine wrapper -->\n\n</body>\n</html>`;\n\n// ─── Output ──────────────────────────────────────────────────────────────────\n\n// Prepara il payload JSON per Resend API\nconst emailPayload = JSON.stringify({\n  from: 'SalesCheck <noreply@YOUR_DOMAIN.com>',\n  to: userEmail,\n  subject: t.subject,\n  html: htmlEmail\n});\n\nreturn [{ json: { emailPayload, htmlEmail } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2736,
+        224
+      ],
+      "id": "3630cde9-0f7c-41fc-85da-99aac377f5d2",
+      "name": "📧 Genera HTML Email",
+      "notes": "### 19. `📧 Genera HTML Email`\n\n```\nGenerates a complete HTML email with the assessment results.\n\nAlready bilingual — uses a testi object with IT and EN translations.\nSelects language based on config.language (\"it\" or \"en\").\n\nSections: header, score circle, 5 dimension cards, top 3 priorities,\n          AI report (markdown→HTML), CTA to UPSELL, footer.\n\nEmail is sent via Resend API (next node).\n\n🔤 LOCALIZATION: Already handles both IT and EN via the testi object.\n    To add/modify translations, edit the testi.en section in the code.\n    The \"from\" field is hardcoded: 'SalesCheck <noreply@YOUR_DOMAIN.com>'\n    — change if rebranding.\n```"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "LYchGvgrjjY3JNM1",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/LYchGvgrjjY3JNM1",
+          "cachedResultName": "Auth-Validate-SalesCheck"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "4f39b7aa-7617-4c83-86cf-5d533ab6cd1c",
+      "name": "Call 'Auth-Validate-SalesCheck'",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.3,
+      "position": [
+        -672,
+        192
+      ],
+      "notes": "### 2. `Call 'Auth-Validate (Supabase)'`\n\n```\nSub-workflow: validates the Supabase JWT token.\nReturns: { authorized: \"true\"|\"false\", user_id, email, error? }\nAlso checks the assessment limit (max 3 per user).\n```"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "cond-auth-check-001",
+              "leftValue": "={{ $json.authorized }}",
+              "rightValue": "true",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "caseSensitive": false
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "b8aaa88d-6ac6-4c5f-8d81-17b7954ed7d3",
+      "name": "IF Authorized",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -464,
+        192
+      ],
+      "notes": "### 3. `IF Autorizzato`\n\n```\nRoutes based on auth result:\n  TRUE  → continue pipeline (Respond + process)\n  FALSE → return 401 error\n```\n"
+    },
+    {
+      "parameters": {
+        "content": "\n\n## Important 🇬🇧\n\n### EN localization\n\nSalesCheck was developed in Italian. However, information for localizing the application into English has been included in the “**Notes**” field of each node.\n\n---\n\n### Pipeline Overview\n\n```\nwebhookAnswers → Auth-Validate → IF Authorized\n  ├─ YES → Respond \"accepted\" → 📦 Load Config → 🔍 Perplexity Queries\n  │         → 🌐 Market Research ─┐\n  │         → 🌐 Competitor Research ─┤\n  │                                   └→ Merge → 📝 Build Mega-Prompt\n  │         → 🧠 LLM Call → ✅ Validate & Parse → 📐 Deterministic Scoring\n  │         → 🏁 Final Result → 📋 Prepare Supabase Body → 💾 Save to Supabase\n  │         → 📧 Generate HTML Email → HTTP Request (Resend)\n  └─ NO  → ❌ 401 Response\n```",
+        "height": 352,
+        "width": 880
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -864,
+        -240
+      ],
+      "typeVersion": 1,
+      "id": "720e17ec-abb7-4863-9a36-1d9ae19a4017",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "## Quick Reference: What to Change for Full English Localization\n\n| Priority | Node | What to change |\n|----------|------|----------------|\n| **1** | 📦 Carica Dati e Configurazione | `const schema` (titles, texts, placeholders, agent notes), `const criteri` (rubric descriptions, all levels), `const benchmarks` (labels if needed), default language |\n| **2** | 🔍 Prepara Query Perplexity | Query template strings |\n| **3** | Respond to Webhook | Response message |\n| **4** | ❌ Risposta 401 | Error message |\n| **5** | 📧 Genera HTML Email | `testi.en` section (already done), `from` field |\n| — | All other nodes | No changes needed |",
+        "height": 208,
+        "width": 880
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -864,
+        480
+      ],
+      "typeVersion": 1,
+      "id": "50a25acb-7965-4427-97ab-2b0dd1e9cd5a",
+      "name": "Sticky Note1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "webhookAnswers": {
+      "main": [
+        [
+          {
+            "node": "Call 'Auth-Validate-SalesCheck'",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📦 Carica Dati e Configurazione": {
+      "main": [
+        [
+          {
+            "node": "🔍 Prepara Query Perplexity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🔍 Prepara Query Perplexity": {
+      "main": [
+        [
+          {
+            "node": "🌐 Ricerca Mercato",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "🌐 Ricerca Competitor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🌐 Ricerca Mercato": {
+      "main": [
+        [
+          {
+            "node": "Merge Perplexity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🌐 Ricerca Competitor": {
+      "main": [
+        [
+          {
+            "node": "Merge Perplexity",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge Perplexity": {
+      "main": [
+        [
+          {
+            "node": "📝 Costruisci Mega-Prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📝 Costruisci Mega-Prompt": {
+      "main": [
+        [
+          {
+            "node": "🧠 LLM Extended Thinking",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🧠 LLM Extended Thinking": {
+      "main": [
+        [
+          {
+            "node": "✅ Valida e Parsa Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "✅ Valida e Parsa Output": {
+      "main": [
+        [
+          {
+            "node": "📐 Calcolo Punteggi Deterministico",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📐 Calcolo Punteggi Deterministico": {
+      "main": [
+        [
+          {
+            "node": "🏁 Risultato Finale",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🏁 Risultato Finale": {
+      "main": [
+        [
+          {
+            "node": "📋 Prepara Body Supabase",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📋 Prepara Body Supabase": {
+      "main": [
+        [
+          {
+            "node": "💾 Salva su Supabase",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "💾 Salva su Supabase": {
+      "main": [
+        [
+          {
+            "node": "📧 Genera HTML Email",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Respond to Webhook": {
+      "main": [
+        [
+          {
+            "node": "📦 Carica Dati e Configurazione",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📧 Genera HTML Email": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call 'Auth-Validate-SalesCheck'": {
+      "main": [
+        [
+          {
+            "node": "IF Authorized",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF Authorized": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "❌ Risposta 401",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": ""
+  },
+  "id": "",
+  "tags": [
+    {
+      "id": "",
+      "name": "SalesCheck"
+    },
+    {
+      "id": "",
+      "name": "github"
+    }
+  ]
+}

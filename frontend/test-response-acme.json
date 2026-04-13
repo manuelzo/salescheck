@@ -1,0 +1,65 @@
+{
+  "description": "Dati di test per Sales Health Check — derivati dal report UPSELL di ACME S.p.A.",
+  "version": "1.0",
+  "note": "Le risposte simulano un Direttore Vendite che compila il mini-assessment. I dati sono estratti e semplificati dal report completo UPSELL per testare la pipeline LLM.",
+  "test_case": "ACME S.p.A. — PMI B2B snack salati, criticità sistemiche su strumenti, processi e ruoli",
+  "schema_version": "1.0",
+  "language": "it",
+  "user_profile": {
+    "nome": "Marco Bianchi",
+    "ruolo": "Direttore Vendite",
+    "azienda": "ACME S.p.A."
+  },
+  "answers": {
+    "q1": {
+      "titolo": "Azienda e Contesto",
+      "domanda": "Descrivi brevemente la tua azienda: settore, mercato di riferimento (B2B/B2C), dimensione (fatturato e numero dipendenti nel reparto vendite), e area geografica servita.",
+      "risposta": "ACME S.p.A. opera dal 1996 nel mercato B2B degli snack salati. Fatturiamo circa 95 milioni di euro e abbiamo 38 persone nel reparto vendite, di cui 16 venditori, 12 promoter, 2 responsabili vendite per l'Italia, 2 export manager e un team di back-office di 5 persone. Operiamo prevalentemente in Italia ma stiamo crescendo significativamente all'estero, in particolare in Europa. Serviamo 571 clienti tra canale diretto (industrie, catene ristorazione, artigiani) e canale indiretto (distributori foodservice), con clienti finali nel segmento HoReCa. Il mercato europeo degli snack salati è in forte crescita ed è influenzato da trend come salute e benessere, convenienza e sostenibilità."
+    },
+    "q2": {
+      "titolo": "Strategia Commerciale",
+      "domanda": "Quali sono i principali obiettivi commerciali dell'azienda per i prossimi 12 mesi? Su quali clienti, canali o mercati intendete crescere e cosa vi differenzia dalla concorrenza?",
+      "risposta": "La nostra strategia si basa su un posizionamento premium, focalizzandoci su prodotti ad alto valore aggiunto con elevato contenuto di servizio. In Italia vogliamo massimizzare la penetrazione nel canale indiretto tramite i distributori foodservice e sviluppare il business con le grandi catene della ristorazione. All'estero puntiamo ad una significativa espansione della copertura in Europa, sviluppando il canale indiretto tramite distributori locali e sfruttando il valore del Made in Italy. Ci differenziamo per la qualità e l'innovazione dei prodotti, la flessibilità dell'offerta e la capacità di servire sia segmenti premium che alto volume. Tuttavia, devo ammettere che la strategia export non è compresa in modo uniforme da tutta la struttura, specialmente dagli export manager."
+    },
+    "q3": {
+      "titolo": "Acquisizione Nuovi Clienti",
+      "domanda": "Come acquisite nuovi clienti? Descrivete il processo: chi se ne occupa, con quali strumenti e con quale frequenza. Il processo è formalizzato o lasciato all'iniziativa individuale?",
+      "risposta": "Il processo di ricerca e acquisizione clienti non è formalizzato a nessun livello della struttura. Ogni venditore cerca nuovi clienti in modo autonomo, principalmente durante le fiere di settore o tramite segnalazioni dalla rete esistente. I responsabili vendite dovrebbero coordinare l'attività ma nella pratica non c'è un piano di penetrazione strutturato né riunioni periodiche dedicate al prospecting. Gli export manager hanno approcci molto diversi tra loro nell'acquisizione di nuovi distributori esteri. Non abbiamo un CRM, quindi i contatti vengono gestiti su file Excel personali. Non tracciamo KPI di prospecting come numero di lead contattati o tasso di conversione. L'unica metrica è il numero di nuovi clienti acquisiti a fine anno, ma senza visibilità sul processo che ci ha portato lì."
+    },
+    "q4": {
+      "titolo": "Gestione Opportunità e Pipeline",
+      "domanda": "Come gestite le trattative commerciali in corso? Esiste una pipeline di vendita condivisa? Con quali criteri qualificate un'opportunità e come ne prevedete la chiusura?",
+      "risposta": "La gestione delle opportunità è poco strutturata. Quando un cliente mostra interesse per un nuovo prodotto o per aumentare i volumi, il venditore lo annota nel proprio file personale. Non abbiamo criteri oggettivi per qualificare le opportunità: la valutazione si basa sulla sensazione del venditore e sulla relazione con il cliente. Non esiste una pipeline di vendita condivisa e quindi la visibilità sulle trattative in corso è molto limitata per me come Direttore. Questo rende difficile fare previsioni affidabili. Quando un'opportunità richiede una variante di prodotto il venditore contatta direttamente la R&S, ma questo processo non è formalizzato e crea spesso inefficienze nella definizione delle priorità. Il processo decisionale è inoltre centralizzato: per sconti superiori al 2-5% serve la mia approvazione scritta, e questo rallenta la reattività commerciale."
+    },
+    "q5": {
+      "titolo": "Strumenti e Tecnologie",
+      "domanda": "Quali strumenti usate per supportare le vendite? (es. CRM, ERP, Excel, tool personali). Per ciascuno, indicate se è uno strumento aziendale o personale e se ne siete soddisfatti.",
+      "risposta": "Lo strumento principale è l'ERP aziendale, che usiamo per la gestione degli ordini e la fatturazione. Per la gestione ordini è abbastanza adeguato, ma è insufficiente per le complessità dell'export (pratiche doganali, documentazione). Non abbiamo un CRM aziendale. Questo è il nostro deficit principale. Di conseguenza, ciascun venditore e responsabile ha sviluppato soluzioni personali: file Excel complessi per tracciare clienti, prospect e opportunità, agende personali per il giro visite, account LinkedIn privati per il prospecting. I promoter usano strumenti ancora più rudimentali. Anche i materiali di vendita sono un problema: il catalogo prodotti è disponibile in PDF ma non sempre aggiornato, le argomentazioni di vendita sono generiche e non includono analisi dei competitor, e non esiste uno strumento di Account Plan standardizzato. La reportistica vendite viene distribuita mensilmente in Excel."
+    },
+    "q6": {
+      "titolo": "Organizzazione e Struttura Vendite",
+      "domanda": "Descrivi la struttura del team vendite: quante persone, quali ruoli, come sono organizzate (per area, per canale, per tipo di cliente) e a chi riportano.",
+      "risposta": "La struttura vendite conta 38 persone e riporta a me come Direttore Vendite. L'organizzazione è gerarchica e puramente geografica, senza distinzioni per tipologia di cliente. Ho 2 responsabili vendite per il Nord e il Sud Italia, 2 export manager per l'estero, 16 venditori suddivisi sulle due aree, 12 promoter distribuiti tra Italia ed estero, e un team di back-office di 5 persone. I venditori gestiscono portafogli eterogenei che includono industrie, catene e artigiani senza specializzazione. Alcuni venditori nel Sud gestiscono più di 60 clienti, il che è probabilmente troppo. Il ruolo dei promoter non è chiaramente definito a livello strategico: c'è ambiguità tra supporto tattico al distributore e sviluppo della domanda finale. Anche gli export manager hanno visioni diverse del proprio ruolo. Non abbiamo figure specializzate come Key Account Manager."
+    },
+    "q7": {
+      "titolo": "Competenze e Formazione",
+      "domanda": "Come valuti il livello di competenze del team vendite? Negli ultimi 12 mesi sono state fatte attività di formazione o coaching? Se sì, su quali temi?",
+      "risposta": "Il livello di competenze è disomogeneo. La forza vendita è ambiziosa e motivata ma le competenze variano molto. I venditori senior hanno buone capacità relazionali e conoscono bene il mercato, ma mancano competenze strutturate di vendita consultiva e gestione strategica degli account. I promoter hanno ricevuto formazione generica e poco adatta al loro ruolo specifico. Gli export manager necessiterebbero di formazione tecnica su internazionalizzazione e gestione doganale. Io stesso non ho partecipato ad attività formative negli ultimi 3 anni. Complessivamente, circa il 50% della struttura non ha fatto formazione da oltre 12 mesi e una parte significativa da oltre 24 mesi. Le attività formative svolte sono state percepite come poco pertinenti alle reali sfide quotidiane, specialmente per i promoter."
+    },
+    "q8": {
+      "titolo": "KPI e Misurazione Performance",
+      "domanda": "Quali indicatori (KPI) utilizzate per misurare la performance commerciale? Distingui tra KPI di attività (es. visite, chiamate), di obiettivo (es. nuovi clienti) e di risultato (es. fatturato, margine).",
+      "risposta": "Il sistema di KPI è molto sbilanciato verso i risultati finali. Per i venditori l'unico KPI formalmente monitorato è il fatturato. Per i responsabili vendite: fatturato e numero di nuovi clienti sopra una certa soglia. Per gli export manager: fatturato e nuovi clienti. Per i promoter: numero di visite ai clienti finali. Non tracciamo sistematicamente KPI di attività come il numero di visite di vendita dei venditori, le chiamate, le offerte inviate o il tempo dedicato al prospecting. Non abbiamo KPI intermedi legati alla gestione delle opportunità come tasso di conversione o valore della pipeline. Mancano anche KPI di customer satisfaction per il back-office e KPI specifici per misurare il valore aggiunto dei promoter in termini di sell-out. In pratica, misuriamo dove arriviamo ma non come ci arriviamo."
+    },
+    "q9": {
+      "titolo": "Incentivazione e Allineamento",
+      "domanda": "Il sistema di incentivazione dei venditori è collegato ai KPI? I venditori lo percepiscono come equo e motivante? Descrivilo brevemente.",
+      "risposta": "Il piano di incentivazione è basato quasi esclusivamente sul fatturato. Per i venditori: 100% fatturato. Per i responsabili vendite: 80% fatturato e 20% nuovi clienti. Per gli export manager: struttura simile ai responsabili. Per i promoter: KPI di sell-out legati al numero di visite e attività. Il premio variabile può arrivare fino al 15% della retribuzione annua. Il livello medio di raggiungimento varia dal 55% per i promoter al 85% per gli export manager. I responsabili vendite e gli export manager percepiscono un forte disallineamento: vengono incentivati sul fatturato e sulla marginalità ma non hanno autonomia sul budget commerciale né sulle leve di prezzo. I promoter sono frustrati perché i loro KPI misurano l'attività ma non l'efficacia commerciale. La motivazione complessiva è mediocre, con export manager e promoter particolarmente demotivati."
+    },
+    "q10": {
+      "titolo": "Sfide e Priorità",
+      "domanda": "Quali sono le 3 principali sfide o frustrazioni che affronti nella gestione commerciale oggi? Cosa cambieresti per primo se potessi?",
+      "risposta": "Le tre sfide principali che affronto sono: 1. Mancanza di strumenti tecnologici adeguati, in primis un CRM. Senza CRM non ho visibilità sulle attività, sulle opportunità e sulle previsioni. Ogni venditore lavora sul proprio Excel e le informazioni restano in silos individuali. Questo è il problema più urgente. 2. Processi commerciali non formalizzati. Il prospecting, la gestione delle opportunità e l'account management sono lasciati all'iniziativa individuale. Non abbiamo metodologie condivise e questo rende impossibile scalare e formare i nuovi venditori in modo efficace. 3. Ambiguità di ruoli e responsabilità. Gli export manager e i promoter non hanno obiettivi chiari e allineati alla strategia. I responsabili vendite hanno responsabilità di sviluppo business ma nessuna leva commerciale per agire. Se potessi cambiare una cosa domani, implementerei un CRM integrato come base per tutto il resto."
+    }
+  }
+}

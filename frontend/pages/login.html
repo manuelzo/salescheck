@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accedi - SalesCheckPMI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="bg-gray-50 min-h-screen flex items-center justify-center p-4 py-8">
+    <!-- Switcher lingua -->
+    <button id="lang-switcher" class="fixed top-4 right-4 flex items-center gap-1.5 text-base font-bold text-gray-500 hover:text-blue-700 bg-white px-3 py-2 rounded-lg shadow-sm border border-gray-100 hover:border-blue-200 transition-all z-50"></button>
+
+    <div class="max-w-md w-full bg-white rounded-2xl shadow-xl p-8 border border-gray-100">
+        <div class="text-center mb-8">
+            <div class="w-12 h-12 bg-blue-900 rounded-xl flex items-center justify-center text-white font-bold mx-auto mb-4">S</div>
+            <h1 id="auth-title" class="text-2xl font-bold text-blue-900">Accedi a SalesCheckPMI</h1>
+            <p id="auth-subtitle" class="text-gray-500 mt-2">Bentornato! Accedi per visualizzare i tuoi assessment.</p>
+        </div>
+
+        <form id="auth-form" class="space-y-4">
+            <div>
+                <label id="label-email" for="email" class="block text-sm font-semibold text-gray-700 mb-1">Email Professionale</label>
+                <input type="email" id="email" required 
+                    class="w-full p-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 outline-none transition-all"
+                    placeholder="es: nome@azienda.it">
+            </div>
+            <div>
+                <label id="label-password" for="password" class="block text-sm font-semibold text-gray-700 mb-1">Password</label>
+                <input type="password" id="password" required minlength="6"
+                    class="w-full p-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 outline-none transition-all"
+                    placeholder="Minimo 6 caratteri">
+            </div>
+
+            <!-- Sezione termini — visibile solo in modalità registrazione -->
+            <div id="termini-section" class="hidden pt-4 border-t border-gray-100 space-y-3">
+                <p id="terms-title" class="text-sm font-semibold text-gray-700"></p>
+                <div class="flex items-center gap-6">
+                    <label class="flex items-center gap-2 cursor-pointer select-none">
+                        <input type="radio" name="termini" id="termini-accetto" value="accetto"
+                            class="w-4 h-4 accent-blue-700 cursor-pointer">
+                        <span id="terms-label-accept" class="text-sm font-medium text-gray-700"></span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer select-none">
+                        <input type="radio" name="termini" id="termini-non-accetto" value="non_accetto"
+                            class="w-4 h-4 accent-blue-700 cursor-pointer">
+                        <span id="terms-label-reject" class="text-sm font-medium text-gray-700"></span>
+                    </label>
+                </div>
+                <p class="text-xs text-gray-500 leading-relaxed">
+                    <span id="terms-text-1"></span>
+                    <a href="https://PLACEHOLDER-TERMINI" id="terms-link-terms" target="_blank" rel="noopener" class="text-blue-600 hover:underline font-medium"></a>
+                    <span id="terms-text-2"></span>
+                    <a href="https://PLACEHOLDER-PRIVACY" id="terms-link-privacy" target="_blank" rel="noopener" class="text-blue-600 hover:underline font-medium"></a>.
+                    <span id="terms-text-3"></span>
+                    <a href="https://PLACEHOLDER-FEEDBACK" id="terms-link-feedback" target="_blank" rel="noopener" class="text-blue-600 hover:underline font-medium"></a>.
+                </p>
+            </div>
+
+            <div id="error-message" class="hidden text-red-600 text-sm font-medium bg-red-50 p-3 rounded-lg"></div>
+            <div id="success-message" class="hidden text-green-600 text-sm font-medium bg-green-50 p-3 rounded-lg"></div>
+
+            <button type="submit" id="auth-btn" class="w-full bg-blue-700 hover:bg-blue-800 text-white font-bold py-3 rounded-lg shadow-md transition-all transform hover:scale-[1.02] active:scale-95">
+                Accedi
+            </button>
+        </form>
+
+        <div class="mt-6 text-center text-sm text-gray-600">
+            <button id="switch-auth-mode" class="text-blue-700 font-bold hover:underline">
+                Non hai un account? Registrati
+            </button>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-gray-100 text-center">
+            <a href="../index.html" class="text-gray-400 hover:text-gray-600 flex items-center justify-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                </svg>
+                <span id="back-home">Indietro alla home</span>
+            </a>
+        </div>
+    </div>
+
+    <script type="module">
+        import { t, initI18n, getLinguaSalvata, salvaLingua, getLinks } from '../js/i18n.js';
+        import { signUp, signIn, getSession } from '../js/auth.js';
+        import { CONFIG, initWorkflowConfig } from '../js/config.js';
+
+        let mode = sessionStorage.getItem('auth_mode') || 'login'; // ripristina dopo cambio lingua
+        sessionStorage.removeItem('auth_mode');
+
+        async function init() {
+            await initWorkflowConfig();
+
+            // Inizializza switcher lingua (dopo config per rispettare LOCALIZATION_MODE)
+            const linguaCorrente = getLinguaSalvata();
+            const linguaAlternativa = linguaCorrente === 'it' ? 'en' : 'it';
+            const flagCorrente = linguaCorrente === 'it' ? '🇮🇹' : '🇬🇧';
+            const langBtn = document.getElementById('lang-switcher');
+            if (!CONFIG.LOCALIZATION_MODE) {
+                langBtn.style.display = 'none';
+            } else {
+                langBtn.innerHTML = `<span>${linguaCorrente.toUpperCase()}</span><span style="font-size:1.25rem">${flagCorrente}</span>`;
+                langBtn.onclick = () => { sessionStorage.setItem('auth_mode', mode); salvaLingua(linguaAlternativa); window.location.reload(); };
+            }
+
+            await initI18n(linguaCorrente, '../locales/');
+
+            // Applica URL dei link da config_credentials.json (url_it o url_en in base alla lingua)
+            const links = getLinks();
+            if (links) {
+                const urlKey = linguaCorrente === 'en' ? 'url_en' : 'url_it';
+                document.getElementById('terms-link-terms').href    = links.terms?.[urlKey]    || '#';
+                document.getElementById('terms-link-privacy').href  = links.privacy?.[urlKey]  || '#';
+                document.getElementById('terms-link-feedback').href = links.feedback?.[urlKey] || '#';
+            }
+
+            // Check if already logged in
+            const session = await getSession();
+            if (session) {
+                window.location.href = 'assessment.html';
+                return;
+            }
+
+            updateUI();
+        }
+
+        function aggiornaStatoPulsante() {
+            const btn = document.getElementById('auth-btn');
+            if (mode === 'register') {
+                const accetto = document.getElementById('termini-accetto').checked;
+                btn.disabled = !accetto;
+                btn.classList.toggle('opacity-50', !accetto);
+                btn.classList.toggle('cursor-not-allowed', !accetto);
+            } else {
+                btn.disabled = false;
+                btn.classList.remove('opacity-50', 'cursor-not-allowed');
+            }
+        }
+
+        function updateUI() {
+            document.title = t('page.title.login');
+            const title = document.getElementById('auth-title');
+            const subtitle = document.getElementById('auth-subtitle');
+            const btn = document.getElementById('auth-btn');
+            const switcher = document.getElementById('switch-auth-mode');
+            const emailLabel = document.getElementById('label-email');
+            const passLabel = document.getElementById('label-password');
+            const backHome = document.getElementById('back-home');
+            const terminiSection = document.getElementById('termini-section');
+
+            if (mode === 'login') {
+                title.textContent = t('auth.login.title');
+                subtitle.textContent = '';
+                subtitle.classList.add('hidden');
+                btn.textContent = t('auth.button.login');
+                switcher.textContent = t('auth.switch.to_register');
+                terminiSection.classList.add('hidden');
+            } else {
+                title.textContent = t('auth.register.title');
+                subtitle.textContent = t('auth.register.subtitle');
+                subtitle.classList.remove('hidden');
+                btn.textContent = t('auth.button.register');
+                switcher.textContent = t('auth.switch.to_login');
+                terminiSection.classList.remove('hidden');
+                // Reset radio buttons ad ogni apertura della modalità registrazione
+                document.getElementById('termini-accetto').checked = false;
+                document.getElementById('termini-non-accetto').checked = false;
+                // Traduzione sezione termini
+                document.getElementById('terms-title').textContent       = t('auth.terms.title');
+                document.getElementById('terms-label-accept').textContent = t('auth.terms.accept');
+                document.getElementById('terms-label-reject').textContent = t('auth.terms.reject');
+                document.getElementById('terms-text-1').textContent      = t('auth.terms.text1') + ' ';
+                document.getElementById('terms-link-terms').textContent   = t('auth.terms.link.terms');
+                document.getElementById('terms-text-2').textContent      = ' ' + t('auth.terms.text2') + ' ';
+                document.getElementById('terms-link-privacy').textContent = t('auth.terms.link.privacy');
+                document.getElementById('terms-text-3').textContent      = ' ' + t('auth.terms.text3') + ' ';
+                document.getElementById('terms-link-feedback').textContent = t('auth.terms.link.feedback');
+            }
+
+            emailLabel.textContent = t('auth.email.label');
+            passLabel.textContent = t('auth.password.label');
+            document.getElementById('email').placeholder = t('auth.email.placeholder');
+            document.getElementById('password').placeholder = t('auth.password.placeholder');
+            backHome.textContent = t('common.back');
+            aggiornaStatoPulsante();
+        }
+
+        // Aggiorna stato pulsante al cambio dei radio
+        document.querySelectorAll('input[name="termini"]').forEach(radio => {
+            radio.addEventListener('change', aggiornaStatoPulsante);
+        });
+
+        document.getElementById('switch-auth-mode').onclick = () => {
+            mode = mode === 'login' ? 'register' : 'login';
+            document.getElementById('error-message').classList.add('hidden');
+            updateUI();
+        };
+
+        document.getElementById('auth-form').onsubmit = async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const errorDiv = document.getElementById('error-message');
+            const successDiv = document.getElementById('success-message');
+            const btn = document.getElementById('auth-btn');
+
+            errorDiv.classList.add('hidden');
+            successDiv.classList.add('hidden');
+            btn.disabled = true;
+            btn.classList.add('opacity-50');
+
+            try {
+                if (mode === 'register') {
+                    if (!document.getElementById('termini-accetto').checked) {
+                        errorDiv.textContent = t('auth.terms.error');
+                        errorDiv.classList.remove('hidden');
+                        btn.disabled = false;
+                        btn.classList.remove('opacity-50');
+                        return;
+                    }
+                    await signUp(email, password);
+                    successDiv.textContent = t('auth.success.registered');
+                    successDiv.classList.remove('hidden');
+                } else {
+                    await signIn(email, password);
+                    window.location.href = 'assessment.html';
+                }
+            } catch (err) {
+                console.error(err);
+                let message = t('common.error');
+                if (err.message === 'auth.error.professional_only') message = t(err.message);
+                else if (err.message === 'auth.error.email_exists') message = t('auth.error.email_exists');
+                else if (err.status === 422 || err.message?.toLowerCase().includes('already registered')) message = t('auth.error.email_exists');
+                else if (err.status === 400 && err.message?.toLowerCase().includes('invalid') && err.message?.toLowerCase().includes('email')) message = t('auth.error.invalid_email');
+                else if (err.status === 400) message = t('auth.error.invalid_credentials');
+                else message = err.message;
+                
+                errorDiv.textContent = message;
+                errorDiv.classList.remove('hidden');
+            } finally {
+                btn.disabled = false;
+                btn.classList.remove('opacity-50');
+            }
+        };
+
+        init();
+    </script>
+</body>
+</html>

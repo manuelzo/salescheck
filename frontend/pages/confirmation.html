@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Health Check - Assessment Inviato</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans">
+    <nav id="navbar-placeholder"></nav>
+
+    <main class="max-w-3xl mx-auto px-4 py-20">
+        <!-- Icona successo + titolo -->
+        <div class="text-center mb-12">
+            <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+            </div>
+            <h1 id="confirmation-title" class="text-4xl font-bold text-blue-900 mb-4"></h1>
+            <p id="confirmation-subtitle" class="text-xl text-gray-600 mb-4"></p>
+            <p id="confirmation-email-notice" class="text-lg text-gray-700 font-medium"></p>
+        </div>
+
+        <!-- Spiegazione passaggi -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100 mb-8">
+            <h3 id="confirmation-what-next" class="text-xl font-bold mb-6 text-gray-800"></h3>
+            <div class="space-y-6">
+                <div class="flex items-start gap-4">
+                    <div class="flex-shrink-0 w-10 h-10 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-bold">1</div>
+                    <div class="pt-2">
+                        <p id="confirmation-step1" class="text-gray-700 font-medium"></p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4">
+                    <div class="flex-shrink-0 w-10 h-10 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-bold">2</div>
+                    <div class="pt-2">
+                        <p id="confirmation-step2" class="text-gray-700 font-medium"></p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4">
+                    <div class="flex-shrink-0 w-10 h-10 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-bold">3</div>
+                    <div class="pt-2">
+                        <p id="confirmation-step3" class="text-gray-700 font-medium"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- UPSELL CTA -->
+        <div class="bg-blue-50 p-6 rounded-2xl border border-blue-100 text-center">
+            <h4 id="cta-title" class="font-bold text-blue-900 mb-2"></h4>
+            <p id="cta-body" class="text-sm text-blue-800 mb-4"></p>
+            <a id="cta-link" href="#" class="inline-block bg-blue-700 hover:bg-blue-800 text-white font-bold py-3 px-6 rounded-lg transition-all transform hover:scale-105 shadow-md"></a>
+        </div>
+
+        <!-- Torna alla home -->
+        <div class="text-center mt-8">
+            <a id="back-home-link" href="../index.html" class="text-blue-700 hover:text-blue-900 font-medium transition-colors"></a>
+        </div>
+    </main>
+
+    <script type="module" src="../js/confirmation.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Health Check - Assessment</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans">
+    <nav id="navbar-placeholder"></nav>
+
+    <main class="max-w-4xl mx-auto px-4 py-12">
+        <header class="text-center mb-12">
+            <h1 id="assessment-title" class="text-4xl font-bold text-blue-900 mb-4">SalesCheck</h1>
+            <p id="assessment-subtitle" class="text-xl text-gray-600">Rispondi alle domande per analizzare la tua organizzazione commerciale.</p>
+        </header>
+
+        <form id="assessment-form" class="space-y-8 bg-white p-8 rounded-xl shadow-lg">
+            <!-- Questions will be injected here by assessment.js -->
+            <div id="questions-container" class="space-y-12">
+                <div class="flex justify-center items-center py-20">
+                    <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-900"></div>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-gray-100 flex flex-col items-center">
+                <button type="submit" id="submit-btn" class="w-full md:w-auto bg-blue-700 hover:bg-blue-800 text-white font-bold py-4 px-12 rounded-lg transition-all transform hover:scale-105 shadow-md disabled:bg-gray-400 disabled:cursor-not-allowed">
+                    Invia Assessment
+                </button>
+                <p id="status-message" class="mt-4 text-sm font-medium hidden"></p>
+            </div>
+        </form>
+    </main>
+
+    <script type="module" src="../js/assessment.js"></script>
+</body>
+</html>
