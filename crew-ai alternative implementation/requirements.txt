@@ -1,0 +1,6 @@
+crewai
+python-dotenv
+langchain-openai
+langchain-google-genai
+langchain-anthropic
+httpx

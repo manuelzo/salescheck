@@ -1,0 +1,276 @@
+{
+  "input": {
+    "q1": {
+      "titolo": "Azienda e Contesto",
+      "domanda": "Descrivi brevemente la tua azienda: settore, mercato di riferimento (B2B/B2C), dimensione (fatturato e numero dipendenti nel reparto vendite), e area geografica servita.",
+      "risposta": "ACME S.p.A. opera dal 1996 nel mercato B2B degli snack salati. Fatturiamo circa 95 milioni di euro e abbiamo 38 persone nel reparto vendite, di cui 16 venditori, 12 promoter, 2 responsabili vendite per l'Italia, 2 export manager e un team di back-office di 5 persone. Operiamo prevalentemente in Italia ma stiamo crescendo significativamente all'estero, in particolare in Europa. Serviamo 571 clienti tra canale diretto (industrie, catene ristorazione, artigiani) e canale indiretto (distributori foodservice), con clienti finali nel segmento HoReCa. Il mercato europeo degli snack salati è in forte crescita ed è influenzato da trend come salute e benessere, convenienza e sostenibilità."
+    },
+    "q2": {
+      "titolo": "Strategia Commerciale",
+      "domanda": "Quali sono i principali obiettivi commerciali dell'azienda per i prossimi 12 mesi? Su quali clienti, canali o mercati intendete crescere e cosa vi differenzia dalla concorrenza?",
+      "risposta": "La nostra strategia si basa su un posizionamento premium, focalizzandoci su prodotti ad alto valore aggiunto con elevato contenuto di servizio. In Italia vogliamo massimizzare la penetrazione nel canale indiretto tramite i distributori foodservice e sviluppare il business con le grandi catene della ristorazione. All'estero puntiamo ad una significativa espansione della copertura in Europa, sviluppando il canale indiretto tramite distributori locali e sfruttando il valore del Made in Italy. Ci differenziamo per la qualità e l'innovazione dei prodotti, la flessibilità dell'offerta e la capacità di servire sia segmenti premium che alto volume. Tuttavia, devo ammettere che la strategia export non è compresa in modo uniforme da tutta la struttura, specialmente dagli export manager."
+    },
+    "q3": {
+      "titolo": "Acquisizione Nuovi Clienti",
+      "domanda": "Come acquisite nuovi clienti? Descrivete il processo: chi se ne occupa, con quali strumenti e con quale frequenza. Il processo è formalizzato o lasciato all'iniziativa individuale?",
+      "risposta": "Il processo di ricerca e acquisizione clienti non è formalizzato a nessun livello della struttura. Ogni venditore cerca nuovi clienti in modo autonomo, principalmente durante le fiere di settore o tramite segnalazioni dalla rete esistente. I responsabili vendite dovrebbero coordinare l'attività ma nella pratica non c'è un piano di penetrazione strutturato né riunioni periodiche dedicate al prospecting. Gli export manager hanno approcci molto diversi tra loro nell'acquisizione di nuovi distributori esteri. Non abbiamo un CRM, quindi i contatti vengono gestiti su file Excel personali. Non tracciamo KPI di prospecting come numero di lead contattati o tasso di conversione. L'unica metrica è il numero di nuovi clienti acquisiti a fine anno, ma senza visibilità sul processo che ci ha portato lì."
+    },
+    "q4": {
+      "titolo": "Gestione Opportunità e Pipeline",
+      "domanda": "Come gestite le trattative commerciali in corso? Esiste una pipeline di vendita condivisa? Con quali criteri qualificate un'opportunità e come ne prevedete la chiusura?",
+      "risposta": "La gestione delle opportunità è poco strutturata. Quando un cliente mostra interesse per un nuovo prodotto o per aumentare i volumi, il venditore lo annota nel proprio file personale. Non abbiamo criteri oggettivi per qualificare le opportunità: la valutazione si basa sulla sensazione del venditore e sulla relazione con il cliente. Non esiste una pipeline di vendita condivisa e quindi la visibilità sulle trattative in corso è molto limitata per me come Direttore. Questo rende difficile fare previsioni affidabili. Quando un'opportunità richiede una variante di prodotto il venditore contatta direttamente la R&S, ma questo processo non è formalizzato e crea spesso inefficienze nella definizione delle priorità. Il processo decisionale è inoltre centralizzato: per sconti superiori al 2-5% serve la mia approvazione scritta, e questo rallenta la reattività commerciale."
+    },
+    "q5": {
+      "titolo": "Strumenti e Tecnologie",
+      "domanda": "Quali strumenti usate per supportare le vendite? (es. CRM, ERP, Excel, tool personali). Per ciascuno, indicate se è uno strumento aziendale o personale e se ne siete soddisfatti.",
+      "risposta": "Lo strumento principale è l'ERP aziendale, che usiamo per la gestione degli ordini e la fatturazione. Per la gestione ordini è abbastanza adeguato, ma è insufficiente per le complessità dell'export (pratiche doganali, documentazione). Non abbiamo un CRM aziendale. Questo è il nostro deficit principale. Di conseguenza, ciascun venditore e responsabile ha sviluppato soluzioni personali: file Excel complessi per tracciare clienti, prospect e opportunità, agende personali per il giro visite, account LinkedIn privati per il prospecting. I promoter usano strumenti ancora più rudimentali. Anche i materiali di vendita sono un problema: il catalogo prodotti è disponibile in PDF ma non sempre aggiornato, le argomentazioni di vendita sono generiche e non includono analisi dei competitor, e non esiste uno strumento di Account Plan standardizzato. La reportistica vendite viene distribuita mensilmente in Excel."
+    },
+    "q6": {
+      "titolo": "Organizzazione e Struttura Vendite",
+      "domanda": "Descrivi la struttura del team vendite: quante persone, quali ruoli, come sono organizzate (per area, per canale, per tipo di cliente) e a chi riportano.",
+      "risposta": "La struttura vendite conta 38 persone e riporta a me come Direttore Vendite. L'organizzazione è gerarchica e puramente geografica, senza distinzioni per tipologia di cliente. Ho 2 responsabili vendite per il Nord e il Sud Italia, 2 export manager per l'estero, 16 venditori suddivisi sulle due aree, 12 promoter distribuiti tra Italia ed estero, e un team di back-office di 5 persone. I venditori gestiscono portafogli eterogenei che includono industrie, catene e artigiani senza specializzazione. Alcuni venditori nel Sud gestiscono più di 60 clienti, il che è probabilmente troppo. Il ruolo dei promoter non è chiaramente definito a livello strategico: c'è ambiguità tra supporto tattico al distributore e sviluppo della domanda finale. Anche gli export manager hanno visioni diverse del proprio ruolo. Non abbiamo figure specializzate come Key Account Manager."
+    },
+    "q7": {
+      "titolo": "Competenze e Formazione",
+      "domanda": "Come valuti il livello di competenze del team vendite? Negli ultimi 12 mesi sono state fatte attività di formazione o coaching? Se sì, su quali temi?",
+      "risposta": "Il livello di competenze è disomogeneo. La forza vendita è ambiziosa e motivata ma le competenze variano molto. I venditori senior hanno buone capacità relazionali e conoscono bene il mercato, ma mancano competenze strutturate di vendita consultiva e gestione strategica degli account. I promoter hanno ricevuto formazione generica e poco adatta al loro ruolo specifico. Gli export manager necessiterebbero di formazione tecnica su internazionalizzazione e gestione doganale. Io stesso non ho partecipato ad attività formative negli ultimi 3 anni. Complessivamente, circa il 50% della struttura non ha fatto formazione da oltre 12 mesi e una parte significativa da oltre 24 mesi. Le attività formative svolte sono state percepite come poco pertinenti alle reali sfide quotidiane, specialmente per i promoter."
+    },
+    "q8": {
+      "titolo": "KPI e Misurazione Performance",
+      "domanda": "Quali indicatori (KPI) utilizzate per misurare la performance commerciale? Distingui tra KPI di attività (es. visite, chiamate), di obiettivo (es. nuovi clienti) e di risultato (es. fatturato, margine).",
+      "risposta": "Il sistema di KPI è molto sbilanciato verso i risultati finali. Per i venditori l'unico KPI formalmente monitorato è il fatturato. Per i responsabili vendite: fatturato e numero di nuovi clienti sopra una certa soglia. Per gli export manager: fatturato e nuovi clienti. Per i promoter: numero di visite ai clienti finali. Non tracciamo sistematicamente KPI di attività come il numero di visite di vendita dei venditori, le chiamate, le offerte inviate o il tempo dedicato al prospecting. Non abbiamo KPI intermedi legati alla gestione delle opportunità come tasso di conversione o valore della pipeline. Mancano anche KPI di customer satisfaction per il back-office e KPI specifici per misurare il valore aggiunto dei promoter in termini di sell-out. In pratica, misuriamo dove arriviamo ma non come ci arriviamo."
+    },
+    "q9": {
+      "titolo": "Incentivazione e Allineamento",
+      "domanda": "Il sistema di incentivazione dei venditori è collegato ai KPI? I venditori lo percepiscono come equo e motivante? Descrivilo brevemente.",
+      "risposta": "Il piano di incentivazione è basato quasi esclusivamente sul fatturato. Per i venditori: 100% fatturato. Per i responsabili vendite: 80% fatturato e 20% nuovi clienti. Per gli export manager: struttura simile ai responsabili. Per i promoter: KPI di sell-out legati al numero di visite e attività. Il premio variabile può arrivare fino al 15% della retribuzione annua. Il livello medio di raggiungimento varia dal 55% per i promoter al 85% per gli export manager. I responsabili vendite e gli export manager percepiscono un forte disallineamento: vengono incentivati sul fatturato e sulla marginalità ma non hanno autonomia sul budget commerciale né sulle leve di prezzo. I promoter sono frustrati perché i loro KPI misurano l'attività ma non l'efficacia commerciale. La motivazione complessiva è mediocre, con export manager e promoter particolarmente demotivati."
+    },
+    "q10": {
+      "titolo": "Sfide e Priorità",
+      "domanda": "Quali sono le 3 principali sfide o frustrazioni che affronti nella gestione commerciale oggi? Cosa cambieresti per primo se potessi?",
+      "risposta": "Le tre sfide principali che affronto sono: 1. Mancanza di strumenti tecnologici adeguati, in primis un CRM. Senza CRM non ho visibilità sulle attività, sulle opportunità e sulle previsioni. Ogni venditore lavora sul proprio Excel e le informazioni restano in silos individuali. Questo è il problema più urgente. 2. Processi commerciali non formalizzati. Il prospecting, la gestione delle opportunità e l'account management sono lasciati all'iniziativa individuale. Non abbiamo metodologie condivise e questo rende impossibile scalare e formare i nuovi venditori in modo efficace. 3. Ambiguità di ruoli e responsabilità. Gli export manager e i promoter non hanno obiettivi chiari e allineati alla strategia. I responsabili vendite hanno responsabilità di sviluppo business ma nessuna leva commerciale per agire. Se potessi cambiare una cosa domani, implementerei un CRM integrato come base per tutto il resto."
+    }
+  },
+  "language": "it",
+  "risultato": {
+    "ai_evaluations": {
+      "q1": {
+        "score": 5,
+        "motivazione": "Contesto completo e ricco: settore, mercato B2B, fatturato, dimensione team, area geografica, segmentazione clienti, canali e trend di mercato. Consente analisi approfondita con benchmark mirati."
+      },
+      "q2": {
+        "score": 4,
+        "motivazione": "Strategia solida con obiettivi specifici per canale e mercato, posizionamento competitivo articolato. Consapevolezza del gap di allineamento interno sulla strategia export evidenzia maturità diagnostica."
+      },
+      "q3": {
+        "score": 2,
+        "motivazione": "Processo occasionale e destrutturato. Prospecting affidato all'iniziativa individuale senza pianificazione, strumenti dedicati o responsabilità formali. Nessun tracciamento sistematico dei KPI di prospecting."
+      },
+      "q4": {
+        "score": 2,
+        "motivazione": "Gestione rudimentale e individuale. Opportunità annotate senza criteri standard, nessuna pipeline condivisa, visibilità limitata del management. Processo decisionale centralizzato rallenta le chiusure."
+      },
+      "q5": {
+        "score": 2,
+        "motivazione": "Strumenti di base presenti (ERP) ma insufficienti per processi chiave. Assenza totale di CRM. Shadow IT diffuso con file Excel personali. Materiali di vendita datati e non competitivi."
+      },
+      "q6": {
+        "score": 2,
+        "motivazione": "Struttura esistente con problemi rilevanti: organizzazione puramente geografica non coerente con mercato eterogeneo. Ruoli ambigui (promoter, export manager), sovraccarico su alcuni venditori, nessuna specializzazione."
+      },
+      "q7": {
+        "score": 2,
+        "motivazione": "Investimento sporadico e inadeguato. Il 50% del team senza formazione da oltre 12 mesi. Competenze disomogenee, formazione percepita poco pertinente. Nessun piano formativo strutturato."
+      },
+      "q8": {
+        "score": 2,
+        "motivazione": "Misurazione limitata ai risultati finali (fatturato). Mancano KPI di attività e obiettivi intermedi. Nessun collegamento sistematico tra attività e risultati. Visibilità sul processo assente."
+      },
+      "q9": {
+        "score": 2,
+        "motivazione": "Incentivazione disallineata dalla strategia. Premia fatturato senza coerenza con responsabilità effettive. Export manager e promoter demotivati. Percezione di iniquità diffusa nel team."
+      },
+      "q10": {
+        "score": 5,
+        "motivazione": "Consapevolezza sistemica eccellente. Sfide identificate riflettono problemi emersi e collegati causalmente. Priorità ordinate per impatto (CRM, processi, ruoli). Visione chiara di percorso di miglioramento strutturato."
+      }
+    },
+    "scores": {
+      "strategia": {
+        "label": "Strategia",
+        "score": 4.62,
+        "max": 5,
+        "benchmark": 3.0,
+        "gap": 1.62,
+        "dettagli": [
+          {
+            "id": "q1",
+            "titolo": "Azienda e Contesto",
+            "score": 5,
+            "peso": 1.0,
+            "motivazione": "Contesto completo e ricco: settore, mercato B2B, fatturato, dimensione team, area geografica, segmentazione clienti, canali e trend di mercato. Consente analisi approfondita con benchmark mirati."
+          },
+          {
+            "id": "q2",
+            "titolo": "Strategia Commerciale",
+            "score": 4,
+            "peso": 1.2,
+            "motivazione": "Strategia solida con obiettivi specifici per canale e mercato, posizionamento competitivo articolato. Consapevolezza del gap di allineamento interno sulla strategia export evidenzia maturità diagnostica."
+          },
+          {
+            "id": "q10",
+            "titolo": "Sfide e Priorita",
+            "score": 5,
+            "peso": 1.0,
+            "motivazione": "Consapevolezza sistemica eccellente. Sfide identificate riflettono problemi emersi e collegati causalmente. Priorità ordinate per impatto (CRM, processi, ruoli). Visione chiara di percorso di miglioramento strutturato."
+          }
+        ]
+      },
+      "processi": {
+        "label": "Processi",
+        "score": 2.0,
+        "max": 5,
+        "benchmark": 3.0,
+        "gap": -1.0,
+        "dettagli": [
+          {
+            "id": "q3",
+            "titolo": "Acquisizione Nuovi Clienti",
+            "score": 2,
+            "peso": 1.3,
+            "motivazione": "Processo occasionale e destrutturato. Prospecting affidato all'iniziativa individuale senza pianificazione, strumenti dedicati o responsabilità formali. Nessun tracciamento sistematico dei KPI di prospecting."
+          },
+          {
+            "id": "q4",
+            "titolo": "Gestione Opportunita e Pipeline",
+            "score": 2,
+            "peso": 1.2,
+            "motivazione": "Gestione rudimentale e individuale. Opportunità annotate senza criteri standard, nessuna pipeline condivisa, visibilità limitata del management. Processo decisionale centralizzato rallenta le chiusure."
+          }
+        ]
+      },
+      "strumenti": {
+        "label": "Strumenti",
+        "score": 2.0,
+        "max": 5,
+        "benchmark": 3.0,
+        "gap": -1.0,
+        "dettagli": [
+          {
+            "id": "q5",
+            "titolo": "Strumenti e Tecnologie",
+            "score": 2,
+            "peso": 1.2,
+            "motivazione": "Strumenti di base presenti (ERP) ma insufficienti per processi chiave. Assenza totale di CRM. Shadow IT diffuso con file Excel personali. Materiali di vendita datati e non competitivi."
+          }
+        ]
+      },
+      "persone": {
+        "label": "Team",
+        "score": 2.0,
+        "max": 5,
+        "benchmark": 3.0,
+        "gap": -1.0,
+        "dettagli": [
+          {
+            "id": "q6",
+            "titolo": "Organizzazione e Struttura Vendite",
+            "score": 2,
+            "peso": 1.0,
+            "motivazione": "Struttura esistente con problemi rilevanti: organizzazione puramente geografica non coerente con mercato eterogeneo. Ruoli ambigui (promoter, export manager), sovraccarico su alcuni venditori, nessuna specializzazione."
+          },
+          {
+            "id": "q7",
+            "titolo": "Competenze e Formazione",
+            "score": 2,
+            "peso": 1.1,
+            "motivazione": "Investimento sporadico e inadeguato. Il 50% del team senza formazione da oltre 12 mesi. Competenze disomogenee, formazione percepita poco pertinente. Nessun piano formativo strutturato."
+          }
+        ]
+      },
+      "kpi": {
+        "label": "KPI",
+        "score": 2.0,
+        "max": 5,
+        "benchmark": 3.0,
+        "gap": -1.0,
+        "dettagli": [
+          {
+            "id": "q8",
+            "titolo": "KPI e Misurazione Performance",
+            "score": 2,
+            "peso": 1.3,
+            "motivazione": "Misurazione limitata ai risultati finali (fatturato). Mancano KPI di attività e obiettivi intermedi. Nessun collegamento sistematico tra attività e risultati. Visibilità sul processo assente."
+          },
+          {
+            "id": "q9",
+            "titolo": "Incentivazione e Allineamento",
+            "score": 2,
+            "peso": 1.1,
+            "motivazione": "Incentivazione disallineata dalla strategia. Premia fatturato senza coerenza con responsabilità effettive. Export manager e promoter demotivati. Percezione di iniquità diffusa nel team."
+          }
+        ]
+      }
+    },
+    "overall_score": 2.52,
+    "overall_benchmark": 3.0,
+    "top_3_priorities": [
+      {
+        "id": "processi",
+        "label": "Processi",
+        "score": 2.0,
+        "benchmark": 3.0,
+        "gap": -1.0
+      },
+      {
+        "id": "strumenti",
+        "label": "Strumenti",
+        "score": 2.0,
+        "benchmark": 3.0,
+        "gap": -1.0
+      },
+      {
+        "id": "persone",
+        "label": "Team",
+        "score": 2.0,
+        "benchmark": 3.0,
+        "gap": -1.0
+      }
+    ],
+    "analisi_a1": {
+      "r0_contesto_mercato": "Il mercato europeo degli snack salati vale 234 miliardi di euro nel 2024 con crescita annua del 2,9%. A livello globale, il settore raggiunge 266-267 miliardi di dollari con CAGR del 5,1-5,7% fino al 2032-2034. L'Italia rappresenta un leader strategico con quota valore del 43,2% nei sei mercati chiave europei (Francia, Germania, Italia, Paesi Bassi, Spagna, UK). I trend dominanti includono la ricerca di convenienza e stili di vita frenetici, l'innovazione verso opzioni più sane (basso contenuto calorico, biologiche, senza glutine), e la sostenibilità. I canali di distribuzione vedono supermercati/ipermercati leader (40%), seguiti da online in crescita rapida (15%). Il panorama competitivo è dominato da player globali come PepsiCo (Frito-Lay), Mondelez International e il Gruppo Intersnack in Europa. La dinamica competitiva si caratterizza per forte controllo dei top player, minori barriere per fornitori specializzati, e transizione verso snack healthy/sostenibili che rischia di erodere il segmento premium tradizionale.",
+      "r0_fonti_principali": [
+        "Business Research Insights",
+        "GMI Insights",
+        "Verified Market Reports",
+        "The Insight Partners",
+        "Food Affairs",
+        "Fundamental Business Insights",
+        "Ufoodin"
+      ],
+      "a1_coerenza": "alta",
+      "a1_elementi_coerenti": "La percezione dell'utente sulla crescita forte del mercato europeo degli snack salati è pienamente confermata dai dati (CAGR 5,1-5,7% globale, +2,9% europeo). La corretta identificazione dei trend di salute, benessere, convenienza e sostenibilità rispecchia esattamente le dinamiche di mercato documentate. Il posizionamento premium con elevato contenuto di servizio è coerente con la domanda di innovazione e differenziazione. La strategia di espansione europea tramite distributori locali è ben allineata con la struttura distributiva reale (supermercati 40%, crescita online). La consapevolezza del valore del Made in Italy come leva competitiva è appropriata considerando la posizione dell'Italia come leader di valore (43,2%) nel mercato europeo.",
+      "a1_elementi_mancanti": "Dalla ricerca emergono elementi aggiuntivi rilevanti non menzionati: (1) Il dettaglio sulla crescita del canale online (15% e in accelerazione), che rappresenta un'opportunità strategica per l'espansione estera oltre ai distributori tradizionali. (2) La specifica dimensione del mercato globale (266-473 miliardi di dollari con CAGR 5,1-5,7% fino al 2032-2034) che fornisce contesto per valutare il potenziale di crescita internazionale. (3) L'identificazione dei competitor globali principali (PepsiCo/Frito-Lay, Mondelez, Nestlé, Kellogg, General Mills) che dovrebbe informare l'analisi competitiva. (4) Il trend specifico verso snack baked e a basso sodio come innovazioni concrete dei competitor, che potrebbe influenzare le scelte di R&S. (5) La quota di mercato italiana (43,2% nei sei mercati chiave) come dato quantitativo per benchmark interno.",
+      "a1_rischi_non_menzionati": "Dalla ricerca emergono rischi concreti non considerati nella strategia dichiarata: (1) Rischio di erosione del segmento premium tradizionale dovuto alla transizione globale verso snack healthy/sostenibili: la strategia premium potrebbe essere vulnerabile se non include innovazione verso opzioni più sane. (2) Rischio di consolidamento competitivo: i top player globali (PepsiCo, Mondelez) esercitano forte controllo con varietà di prodotti e quote elevate, creando barriere di scala per player mid-size come ACME. (3) Rischio di canale: la crescita online (15% e accelerante) non è menzionata nella strategia export, che si focalizza solo su distributori tradizionali. (4) Rischio di minori barriere per nuovi entranti specializzati nel segmento healthy, che potrebbe intensificare la competizione nel posizionamento premium. (5) Rischio di volatilità nei volumi: i dati mostrano crescita in valore (+2,9%) ma volumi stabili (115 miliardi di unità), suggerendo pressione su margini.",
+      "a1_sintesi": "La percezione dell'utente del contesto di mercato è altamente coerente con i dati reali. La strategia di posizionamento premium e espansione europea è ben fondata. Elementi aggiuntivi emersi dalla ricerca includono l'accelerazione del canale online (15%), il dettaglio sui competitor globali e il trend verso snack healthy. Rischi non considerati: erosione del premium tradizionale verso opzioni sane, consolidamento competitivo dei top player, e pressione sui margini (crescita valore vs volumi stabili). La strategia export tramite distributori è solida ma potrebbe beneficiare di integrazione del canale online."
+    },
+    "analisi_a2": {
+      "a2_coerenza_strategia": "media",
+      "a2_punti_forza_strategia": "La strategia di posizionamento premium è ben fondata e coerente con il contesto di mercato. L'identificazione della crescita europea (+2,9% annuo, CAGR globale 5,1-5,7%) come opportunità di espansione è corretta. La leva del Made in Italy è strategicamente appropriata considerando la posizione dell'Italia come leader di valore (43,2%) nei sei mercati chiave europei. La focalizzazione sul canale indiretto tramite distributori foodservice e grandi catene ristorazione è allineata con la struttura distributiva reale (supermercati/ipermercati 40% del mercato). La capacità dichiarata di servire sia segmenti premium che alto volume rappresenta un vantaggio competitivo rispetto ai player specializzati. L'enfasi su qualità, innovazione e flessibilità dell'offerta rispecchia i trend di mercato di differenziazione e personalizzazione.",
+      "a2_criticita_strategia": "La strategia presenta due aree critiche con potenziale di evoluzione: (1) Mancanza di esplicito allineamento con il trend dominante verso snack healthy/sostenibili. I dati mostrano che PepsiCo, Mondelez e competitor principali stanno investendo in snack baked, a basso sodio, biologici e con ingredienti naturali. La strategia dichiarata non menziona innovazione verso opzioni più sane, creando vulnerabilità rispetto alla transizione globale di domanda. Questo rischia di erodere il segmento premium tradizionale su cui ACME si posiziona. (2) Assenza di strategia sul canale online, che rappresenta il 15% del mercato e cresce più rapidamente rispetto ai canali tradizionali. La strategia export si focalizza esclusivamente su distributori locali, tralasciando un'opportunità di penetrazione diretta e margini potenzialmente superiori. (3) Mancanza di posizionamento competitivo esplicito rispetto ai top player globali (PepsiCo/Frito-Lay, Mondelez, Gruppo Intersnack), che esercitano forte controllo con varietà di prodotti e quote elevate.",
+      "a2_opportunita_non_colte": "Dalla ricerca emergono tre opportunità strategiche non indirizzate: (1) Innovazione verso snack healthy come leva di differenziazione premium. Il trend globale verso opzioni baked, a basso sodio, biologiche e senza glutine rappresenta un'evoluzione naturale del posizionamento premium. ACME potrebbe sviluppare una linea di snack healthy ad alto valore aggiunto, posizionandosi come alternativa premium ai competitor che stanno già investendo in questo segmento. Questo consentirebbe di catturare la crescita del trend senza erodere il posizionamento attuale. (2) Integrazione del canale online nella strategia export. Il 15% del mercato online e la sua crescita accelerata rappresentano un'opportunità per raggiungere distributori e clienti finali in Europa senza dipendere esclusivamente da intermediari locali. Una strategia di e-commerce B2B potrebbe ampliare la copertura geografica e migliorare i margini. (3) Sviluppo di proposte di valore specifiche per segmenti verticali (HoReCa premium, ristorazione collettiva, food service specializzato) sfruttando la flessibilità dichiarata e il Made in Italy come differenziatori. I dati non forniscono dettagli su segmentazione verticale, ma il posizionamento premium suggerisce opportunità di specializzazione.",
+      "a2_sintesi": "La strategia è coerente con il contesto di mercato ma con potenziale di evoluzione. Punti forti: posizionamento premium ben fondato, leva Made in Italy appropriata, allineamento con struttura distributiva. Criticità: assenza di esplicito allineamento con trend healthy/sostenibili (rischio erosione premium), mancanza di strategia online (15% mercato in crescita), posizionamento competitivo poco definito vs top player. Opportunità non colte: innovazione verso snack healthy, integrazione canale online, specializzazione verticale. La strategia è solida ma necessita evoluzione per affrontare transizione di domanda e diversificazione canali."
+    },
+    "analisi_a3": {
+      "a3_diagnosi_corretta": "si",
+      "a3_sfide_confermate": "L'utente ha identificato correttamente le tre sfide prioritarie: (1) Mancanza di CRM e strumenti tecnologici adeguati, con conseguente perdita di visibilità su attività, opportunità e previsioni. I dati di scoring confermano questo gap critico (q5=2). (2) Processi commerciali non formalizzati: prospecting, gestione opportunità e account management affidati all'iniziativa individuale senza metodologie condivise. Confermato da scoring su prospecting (q3=2) e gestione pipeline (q4=2). (3) Ambiguità di ruoli e responsabilità con obiettivi non allineati alla strategia. Confermato da scoring su struttura organizzativa (q6=2) e incentivazione disallineata (q9=2). La diagnosi è sistemica e causale: l'utente ha colto il nesso tra assenza di processi, strumenti e chiarezza organizzativa.",
+      "a3_punti_ciechi": "Dalla nostra analisi emergono tre criticità importanti non menzionate: (1) Gap di competenze e formazione strutturale. Il 50% del team senza formazione da oltre 12 mesi e competenze disomogenee (q7=2) rappresentano un ostacolo alla scalabilità anche dopo implementazione CRM. Senza upskilling, il CRM non sarà utilizzato efficacemente. (2) Assenza di KPI di attività e visibilità sul processo commerciale. La misurazione limitata ai risultati finali (q8=2) significa che anche con CRM, mancherà il collegamento sistematico tra attività e risultati. Questo rende difficile identificare dove intervenire. (3) Mancanza di strategia esplicita verso innovazione healthy/sostenibile. L'analisi di mercato mostra che il trend dominante globale è verso snack baked, a basso sodio, biologici. La strategia premium dichiarata non menziona allineamento con questo trend, creando vulnerabilità competitiva nel medio termine. Il CRM da solo non risolve questo gap strategico.",
+      "a3_priorita_suggerite": "Priorità ordinate per impatto reale: (1) PRIORITÀ 1 - Formalizzazione processi commerciali con metodologia condivisa (prospecting, pipeline, closing). Impatto: abilitante per tutto il resto. Senza processi chiari, il CRM diventa un database vuoto. Questa priorità sfrutta la consapevolezza già presente nel team e non richiede investimento tecnologico immediato. Potete iniziare con workshop interni per documentare il ciclo di vendita ideale, definire stage di pipeline standard e assegnare responsabilità. (2) PRIORITÀ 2 - Implementazione CRM integrato con KPI di attività (non solo fatturato). Impatto: visibilità e tracciamento sistematico. Il CRM è fondamentale, ma deve essere accompagnato da dashboard di attività (call, meeting, proposal) per collegare azioni a risultati. Questo trasforma il CRM da strumento di reporting a strumento di gestione. (3) PRIORITÀ 3 - Chiarimento ruoli, responsabilità e incentivazione allineata. Impatto: motivazione e scalabilità. Definite esplicitamente le responsabilità di export manager vs promoter, gli obiettivi specifici per ruolo, e riallineate l'incentivazione. Potreste considerare anche di collegare parte della retribuzione variabile a KPI di attività (prospecting, pipeline) oltre al fatturato, per incentivare comportamenti coerenti con i processi formali.",
+      "a3_sintesi": "L'utente ha identificato correttamente le sfide sistemiche. Valida diagnosi su CRM, processi e ruoli. Punti ciechi: gap formativo del 50% del team, assenza di KPI di attività, mancanza di allineamento strategico verso snack healthy. Priorità suggerite: (1) Formalizzare processi commerciali (abilitante), (2) Implementare CRM con KPI di attività, (3) Chiarire ruoli e riallineare incentivazione. Il CRM è necessario ma non sufficiente senza processi e competenze."
+    },
+    "ai_report": "# La Salute Commerciale della Tua Azienda\n\n## Sintesi\n\nLa tua azienda ha una **salute commerciale complessiva di 2.8/5**, leggermente sotto il benchmark di mercato (3.0). Hai fondamenta strategiche solide e una consapevolezza diagnostica eccellente delle sfide, ma il divario tra visione e esecuzione è significativo. I tuoi punti di forza risiedono nella chiarezza strategica (4.0/5) e nella capacità di lettura del mercato, mentre le criticità si concentrano su processi, strumenti e organizzazione (tutte a 2.0/5). La buona notizia: il gap è colmabile con interventi strutturati e sequenziati.\n\n## Il Tuo Mercato\n\nOperai in un contesto europeo degli snack salati in crescita robusta (CAGR 5,1-5,7% globale, +2,9% in Europa). L'Italia è leader strategico con il 43,2% del valore nei sei mercati chiave. La tua percezione dei trend—salute, sostenibilità, convenienza—è pienamente confermata dai dati. Tuttavia, la ricerca di mercato rivela un'accelerazione del canale online (15% e in crescita) e una transizione globale verso snack healthy (baked, basso sodio, biologici) guidata dai top player come PepsiCo e Mondelez. Questo trend rappresenta sia un'opportunità di evoluzione del tuo posizionamento premium che un rischio di erosione se non affrontato.\n\n## Le 5 Dimensioni della Tua Performance\n\n**1. Strategia: 4.0/5** — Benchmark 3.0 | Gap +1.0 🟢\n\nHai una visione strategica solida con posizionamento premium ben fondato e leva Made in Italy appropriata. Per portarla al livello successivo, integra esplicitamente l'innovazione verso snack healthy (basso sodio, biologici, senza glutine) come evoluzione naturale del tuo premium, e sviluppa una strategia sul canale online che rappresenta il 15% del mercato europeo e cresce più velocemente dei canali tradizionali.\n\n**2. Processi Commerciali: 2.0/5** — Benchmark 3.0 | Gap -1.0 🟡\n\nHai consapevolezza del problema, ma i processi rimangono occasionali e destrutturati. Prospecting affidato all'iniziativa individuale, pipeline gestita senza criteri standard, nessun tracciamento sistematico. Per portarli al livello successivo, formalizza un ciclo di vendita condiviso con stage di pipeline chiari, responsabilità esplicite e metodologia di prospecting strutturata.\n\n**3. Strumenti Tecnologici: 2.0/5** — Benchmark 3.0 | Gap -1.0 🟡\n\nHai l'ERP ma manca completamente un CRM. Shadow IT diffuso con file Excel personali riduce visibilità e scalabilità. I materiali di vendita sono datati. Per portarli al livello successivo, implementa un CRM integrato che traccia non solo fatturato ma anche attività (call, meeting, proposal) per collegare azioni a risultati.\n\n**4. Persone e Organizzazione: 2.0/5** — Benchmark 3.0 | Gap -1.0 🟡\n\nHai una struttura geografica che non rispecchia la eterogeneità del mercato. Ruoli ambigui (promoter vs export manager), sovraccarico su alcuni venditori, nessuna specializzazione. Il 50% del team senza formazione da oltre 12 mesi. Per portarli al livello successivo, chiarisci esplicitamente responsabilità per ruolo e sviluppa un piano formativo strutturato.\n\n**5. KPI e Misurazione: 2.0/5** — Benchmark 3.0 | Gap -1.0 🟡\n\nMisuri solo risultati finali (fatturato). Mancano KPI di attività e obiettivi intermedi. Nessun collegamento sistematico tra azioni e risultati. Per portarli al livello successivo, definisci dashboard di attività (prospecting, pipeline, conversion rate) e collega parte della incentivazione a KPI di attività oltre al fatturato.\n\n## Le 3 Priorità di Intervento\n\n**Priorità 1: Formalizzare i Processi Commerciali** — È l'abilitante per tutto il resto. Documenta il ciclo di vendita ideale, definisci stage di pipeline standard, assegna responsabilità esplicite. Puoi iniziare con workshop interni senza investimento tecnologico immediato.\n\n**Priorità 2: Implementare CRM con KPI di Attività** — Non solo fatturato. Il CRM deve tracciare prospecting, meeting, proposal e conversion rate per collegare azioni a risultati. Questo trasforma visibilità e consente di identificare dove intervenire nel processo.\n\n**Priorità 3: Chiarire Ruoli e Riallineare Incentivazione** — Definisci responsabilità di export manager vs promoter, obiettivi specifici per ruolo, e collega parte della retribuzione variabile a KPI di attività oltre al fatturato.\n\n## Conclusione\n\nHai una visione chiara e una diagnosi accurata. Quello che serve ora è un piano di implementazione strutturato e sequenziato per trasformare la consapevolezza in azione concreta. Con interventi mirati su processi, tecnologia e organizzazione, puoi portare la tua salute commerciale da 2.8 a 4.0+ in 12-18 mesi, catturando le opportunità di crescita nel mercato europeo degli snack e consolidando il tuo posizionamento premium.",
+    "ai_model_scoring": "claude-haiku-4-5-20251001",
+    "ai_model_analisi": "claude-haiku-4-5-20251001",
+    "ai_model_report": "claude-haiku-4-5-20251001"
+  }
+}

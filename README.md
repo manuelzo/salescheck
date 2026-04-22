@@ -26,6 +26,31 @@ Frontend (Static SPA)  ──HTTP/JSON──>  n8n (self-hosted)  ──>  LLM A
 3. **Deterministic Scoring** — weighted averages per dimension, gap calculation, top 3 priorities
 4. **HTML Email** — full report sent via Resend API
 
+## Alternative Implementation: CrewAI
+
+An alternative Python implementation of the same assessment pipeline is available in the [`crew-ai alternative implementation/`](./crew-ai%20alternative%20implementation/) folder.
+
+### What is CrewAI
+
+[CrewAI](https://www.crewai.com) is a Python framework for orchestrating multiple AI agents that collaborate to complete complex tasks. Instead of a single monolithic LLM call, you define a **crew** of specialized agents — each with a distinct role, backstory, and set of tools — and assign them tasks that execute sequentially or in parallel. Each agent reasons independently and passes its output as context to the next, building a cumulative chain of intelligence.
+
+### Approach comparison
+
+| Dimension | n8n (this repo) | CrewAI (alternative) |
+|---|---|---|
+| **Paradigm** | Visual workflow automation | Code-first multi-agent orchestration |
+| **AI call strategy** | Single LLM call with extended thinking (Claude Sonnet) | 5 specialized agents, each with a focused prompt |
+| **Orchestration** | n8n nodes wired visually; no Python required | Python codebase (`main.py`, `agents.py`, `tasks.py`) |
+| **Market research** | 2 parallel Perplexity HTTP requests via n8n nodes | Perplexity tool injected into the Market Researcher agent |
+| **Deterministic scoring** | JavaScript inside an n8n Code node | `calcolo.py` Python module with Pydantic validation |
+| **Output** | HTML email via Resend + Supabase persistence | Timestamped JSON file + Markdown report on disk |
+| **Ops model** | Requires a running n8n instance (self-hosted or cloud) | Runs locally with `python main.py` |
+| **Best for** | Production deployments, non-technical operators | Research, prototyping, agent experimentation |
+
+The n8n version is the **production pipeline** — it handles auth, database persistence, and email delivery end-to-end. The CrewAI version demonstrates how the same analytical logic can be expressed as an autonomous multi-agent system, and is useful for understanding the reasoning chain or experimenting with different models and agent configurations.
+
+---
+
 ## Tech Stack
 
 | Layer | Technology |

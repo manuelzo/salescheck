@@ -1,0 +1,260 @@
+{
+  "schema_assessment": {
+    "description": "sales_health_check_IT",
+    "version": "1.0",
+    "title": "Sales Health Check",
+    "subtitle": "Mini-Assessment della Salute Commerciale per PMI",
+    "dimensions": [
+      {
+        "id": "strategia",
+        "label": "Strategia",
+        "description": "Chiarezza e coerenza della strategia commerciale"
+      },
+      {
+        "id": "processi",
+        "label": "Processi",
+        "description": "Formalizzazione ed efficacia dei processi commerciali"
+      },
+      {
+        "id": "strumenti",
+        "label": "Strumenti",
+        "description": "Adeguatezza degli strumenti e delle tecnologie a supporto delle vendite"
+      },
+      {
+        "id": "persone",
+        "label": "Team",
+        "description": "Organizzazione, competenze e sviluppo del team vendite"
+      },
+      {
+        "id": "kpi",
+        "label": "KPI",
+        "description": "Misurazione delle performance e sistema di incentivazione"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "dimension_primaria": "strategia",
+        "dimensioni_secondarie": [],
+        "peso": 1.0,
+        "titolo": "Azienda e Contesto",
+        "testo": "Descrivi brevemente la tua azienda: settore, mercato di riferimento (B2B/B2C), dimensione (fatturato e numero dipendenti nel reparto vendite), e area geografica servita."
+      },
+      {
+        "id": "q2",
+        "dimension_primaria": "strategia",
+        "dimensioni_secondarie": [],
+        "peso": 1.2,
+        "titolo": "Strategia Commerciale",
+        "testo": "Quali sono i principali obiettivi commerciali dell'azienda per i prossimi 12 mesi? Su quali clienti, canali o mercati intendete crescere e cosa vi differenzia dalla concorrenza?"
+      },
+      {
+        "id": "q3",
+        "dimension_primaria": "processi",
+        "dimensioni_secondarie": [
+          "strumenti"
+        ],
+        "peso": 1.3,
+        "titolo": "Acquisizione Nuovi Clienti",
+        "testo": "Come acquisite nuovi clienti? Descrivete il processo: chi se ne occupa, con quali strumenti e con quale frequenza. Il processo e formalizzato o lasciato all'iniziativa individuale?"
+      },
+      {
+        "id": "q4",
+        "dimension_primaria": "processi",
+        "dimensioni_secondarie": [
+          "kpi"
+        ],
+        "peso": 1.2,
+        "titolo": "Gestione Opportunita e Pipeline",
+        "testo": "Come gestite le trattative commerciali in corso? Esiste una pipeline di vendita condivisa? Con quali criteri qualificate un'opportunita e come ne prevedete la chiusura?"
+      },
+      {
+        "id": "q5",
+        "dimension_primaria": "strumenti",
+        "dimensioni_secondarie": [],
+        "peso": 1.2,
+        "titolo": "Strumenti e Tecnologie",
+        "testo": "Quali strumenti usate per supportare le vendite? (es. CRM, ERP, Excel, tool personali). Per ciascuno, indicate se e uno strumento aziendale o personale e se ne siete soddisfatti."
+      },
+      {
+        "id": "q6",
+        "dimension_primaria": "persone",
+        "dimensioni_secondarie": [],
+        "peso": 1.0,
+        "titolo": "Organizzazione e Struttura Vendite",
+        "testo": "Descrivi la struttura del team vendite: quante persone, quali ruoli, come sono organizzate (per area, per canale, per tipo di cliente) e a chi riportano."
+      },
+      {
+        "id": "q7",
+        "dimension_primaria": "persone",
+        "dimensioni_secondarie": [],
+        "peso": 1.1,
+        "titolo": "Competenze e Formazione",
+        "testo": "Come valuti il livello di competenze del team vendite? Negli ultimi 12 mesi sono state fatte attivita di formazione o coaching? Se si, su quali temi?"
+      },
+      {
+        "id": "q8",
+        "dimension_primaria": "kpi",
+        "dimensioni_secondarie": [],
+        "peso": 1.3,
+        "titolo": "KPI e Misurazione Performance",
+        "testo": "Quali indicatori (KPI) utilizzate per misurare la performance commerciale? Distingui tra KPI di attivita (es. visite, chiamate), di obiettivo (es. nuovi clienti) e di risultato (es. fatturato, margine)."
+      },
+      {
+        "id": "q9",
+        "dimension_primaria": "kpi",
+        "dimensioni_secondarie": [
+          "persone"
+        ],
+        "peso": 1.1,
+        "titolo": "Incentivazione e Allineamento",
+        "testo": "Il sistema di incentivazione dei venditori e collegato ai KPI? I venditori lo percepiscono come equo e motivante? Descrivilo brevemente."
+      },
+      {
+        "id": "q10",
+        "dimension_primaria": "strategia",
+        "dimensioni_secondarie": [
+          "processi",
+          "strumenti",
+          "persone",
+          "kpi"
+        ],
+        "peso": 1.0,
+        "titolo": "Sfide e Priorita",
+        "testo": "Quali sono le 3 principali sfide o frustrazioni che affronti nella gestione commerciale oggi? Cosa cambieresti per primo se potessi?"
+      }
+    ]
+  },
+  "rubrica_v1_1": {
+    "description": "Rubrica di valutazione per Sales Health Check — Fase 1 (Valutazione Quantitativa LLM)",
+    "version": "1.1",
+    "note": "Questa rubrica valuta lo STATO DELL'ORGANIZZAZIONE COMMERCIALE descritto dall'utente, non la qualita della scrittura. Eccezioni: Q1 (completezza informativa per contestualizzare l'analisi) e Q10 (consapevolezza diagnostica del management).",
+    "scala": {
+      "1": "Critico / Assente",
+      "2": "Inadeguato / Frammentario",
+      "3": "Parziale / In sviluppo",
+      "4": "Buono / Strutturato",
+      "5": "Eccellente / Best practice"
+    },
+    "criteri": {
+      "q1": {
+        "dimensione": "strategia",
+        "criterio": "Completezza delle informazioni di contesto fornite per consentire un'analisi accurata",
+        "livelli": {
+          "1": "Informazioni insufficienti: mancano dati essenziali (settore, dimensione, mercato). L'agente non puo contestualizzare l'analisi.",
+          "2": "Informazioni parziali: presenti solo alcuni elementi (es. solo settore). Mancano dati su dimensione team vendite o copertura geografica.",
+          "3": "Informazioni di base presenti (settore, mercato, fatturato indicativo) ma mancano dettagli sulla struttura vendite o sulla tipologia di clienti serviti.",
+          "4": "Contesto chiaro: settore, mercato B2B/B2C, fatturato, dimensione team vendite, area geografica e tipologia di clienti. Sufficiente per una buona analisi.",
+          "5": "Contesto completo e ricco: include anche segmentazione clienti, canali, trend di mercato e posizionamento. Consente un'analisi approfondita con benchmark mirati."
+        }
+      },
+      "q2": {
+        "dimensione": "strategia",
+        "criterio": "Maturita e solidita della strategia commerciale dell'azienda",
+        "livelli": {
+          "1": "Nessuna strategia identificabile. L'azienda opera in modo reattivo senza obiettivi commerciali definiti ne priorita di mercato.",
+          "2": "Strategia embrionale: esistono intenzioni generiche (es. 'crescere') ma senza target specifici, senza priorita sui canali/clienti e senza un posizionamento competitivo chiaro.",
+          "3": "Strategia parziale: obiettivi identificati su alcuni mercati o canali ma non quantificati, posizionamento competitivo generico, coerenza incerta tra ambizioni e risorse disponibili.",
+          "4": "Strategia solida: obiettivi specifici per canale o mercato, posizionamento competitivo articolato, buona coerenza tra ambizioni e capacita operativa dell'organizzazione.",
+          "5": "Strategia matura: obiettivi quantificati con timeline, priorita chiare per canale/segmento/mercato, posizionamento competitivo forte e verificabile, piena coerenza tra strategia e risorse."
+        }
+      },
+      "q3": {
+        "dimensione": "processi",
+        "criterio": "Maturita del processo di acquisizione clienti dell'organizzazione",
+        "livelli": {
+          "1": "Non esiste un processo. L'acquisizione di nuovi clienti e interamente lasciata all'iniziativa individuale dei venditori, senza strumenti, senza frequenza definita e senza tracciamento.",
+          "2": "Processo occasionale e destrutturato. Qualche attivita di prospecting avviene (fiere, passaparola) ma senza pianificazione, senza strumenti dedicati e con responsabilita confuse tra i ruoli.",
+          "3": "Processo parzialmente definito. Esistono alcune attivita ricorrenti e qualche responsabilita assegnata, ma manca un funnel formalizzato. Strumenti inadeguati (no CRM). Risultati non misurati sistematicamente.",
+          "4": "Processo strutturato. Responsabilita chiare, strumenti dedicati (CRM o equivalente), attivita pianificate con frequenza regolare. Il management ha visibilita sul funnel e misura i KPI di base.",
+          "5": "Processo maturo e scalabile. Funnel di vendita completo con criteri di qualificazione, CRM integrato, KPI di prospecting tracciati, riunioni periodiche di revisione, piano di penetrazione del mercato condiviso."
+        }
+      },
+      "q4": {
+        "dimensione": "processi",
+        "criterio": "Maturita della gestione delle opportunita commerciali e prevedibilita della pipeline",
+        "livelli": {
+          "1": "Nessuna gestione strutturata. Le trattative vivono nella testa o nei file personali dei singoli venditori. Nessuna pipeline, nessun criterio di qualificazione, previsioni impossibili.",
+          "2": "Gestione rudimentale e individuale. Le opportunita vengono annotate ma senza criteri standard. Nessuna pipeline condivisa. Il management non ha visibilita sulle trattative in corso. Previsioni inaffidabili.",
+          "3": "Gestione parziale. Esiste una consapevolezza delle opportunita ma senza una pipeline condivisa ne criteri di qualificazione formali. Processo decisionale centralizzato che rallenta le chiusure.",
+          "4": "Pipeline definita e condivisa con stadi chiari. Criteri di qualificazione applicati. Il management ha visibilita e le previsioni sono ragionevolmente affidabili. Deleghe decisionali presenti.",
+          "5": "Pipeline integrata in un CRM con stadi, probabilita, criteri formali. Revisione periodica. Previsioni accurate e data-driven. Processo decisionale agile con deleghe chiare e misurate."
+        }
+      },
+      "q5": {
+        "dimensione": "strumenti",
+        "criterio": "Adeguatezza dell'ecosistema di strumenti tecnologici e di vendita a supporto dell'organizzazione",
+        "livelli": {
+          "1": "Strumenti gravemente inadeguati o assenti. Nessun CRM. Forte dipendenza da strumenti personali improvvisati (Excel, agende). Materiali di vendita assenti o obsoleti. Shadow IT diffuso.",
+          "2": "Strumenti di base presenti (es. ERP per ordini) ma insufficienti per i processi chiave. Nessun CRM. I venditori compensano le lacune con strumenti personali. Materiali di vendita datati o generici.",
+          "3": "Strumenti parzialmente adeguati. Puo essere presente un CRM basico o in fase di adozione. Qualche strumento di vendita aggiornato. Shadow IT ancora significativo per colmare lacune.",
+          "4": "Ecosistema funzionale. CRM operativo e utilizzato dal team. ERP integrato. Materiali di vendita aggiornati. Reportistica accessibile. Strumenti personali residuali.",
+          "5": "Ecosistema digitale integrato e maturo. CRM avanzato, ERP connesso, strumenti di sales enablement completi, reportistica in tempo reale, dashboard condivise. Nessuna necessita di strumenti personali."
+        }
+      },
+      "q6": {
+        "dimensione": "persone",
+        "criterio": "Adeguatezza della struttura organizzativa vendite rispetto al mercato servito e alla strategia dichiarata",
+        "livelli": {
+          "1": "Struttura caotica o assente. Ruoli non definiti, sovrapposizioni gravi, nessuna logica organizzativa. Team fortemente sotto-dimensionato o mal distribuito.",
+          "2": "Struttura esistente ma con problemi rilevanti: ruoli ambigui o sovrapposti, organizzazione non coerente con il mercato servito (es. solo geografica per clienti molto eterogenei), sovraccarico su alcuni ruoli.",
+          "3": "Struttura definita con riporti chiari ma non ottimale: logica organizzativa parzialmente coerente con il mercato, qualche ambiguita di ruolo residua, dimensionamento disomogeneo tra le aree.",
+          "4": "Struttura ben progettata: ruoli chiari e distinti, dimensionamento adeguato, logica organizzativa coerente con il mercato servito. Eventuali ruoli specializzati presenti (es. key account).",
+          "5": "Struttura ottimizzata: ruoli differenziati per competenza e tipologia di cliente, dimensionamento calibrato, copertura completa del mercato, specializzazioni mirate, linee di riporto efficaci e coerenti con la strategia."
+        }
+      },
+      "q7": {
+        "dimensione": "persone",
+        "criterio": "Livello di investimento dell'organizzazione nello sviluppo delle competenze del team vendite",
+        "livelli": {
+          "1": "Nessun investimento. Nessuna formazione negli ultimi 24 mesi. Gap di competenze evidenti e non affrontati. Nessun piano di sviluppo.",
+          "2": "Investimento sporadico e inadeguato. Formazione rara (oltre 12 mesi fa), generica, non allineata ai ruoli o alle sfide specifiche. Gap di competenze significativi persistono.",
+          "3": "Investimento parziale. Qualche attivita formativa nell'ultimo anno ma non sistematica. Competenze di base presenti con lacune in aree specifiche. Consapevolezza dei gap ma senza piano formale.",
+          "4": "Investimento regolare. Formazione almeno 1-2 volte l'anno, pertinente ai ruoli. Buon livello di competenze nel team. Piano formativo identificato. Coaching presente.",
+          "5": "Investimento strutturato e continuo. Piano formativo differenziato per ruolo, mix di formazione, coaching e affiancamento. Cultura di apprendimento. Gap identificati e affrontati sistematicamente."
+        }
+      },
+      "q8": {
+        "dimensione": "kpi",
+        "criterio": "Maturita del sistema di misurazione delle performance commerciali dell'organizzazione",
+        "livelli": {
+          "1": "Misurazione quasi assente. Solo fatturato a consuntivo. Nessun KPI di attivita ne di obiettivi intermedi. L'organizzazione non ha visibilita sul processo che genera i risultati.",
+          "2": "Misurazione limitata ai risultati finali (fatturato, margine). Mancano KPI di attivita (visite, offerte) e di obiettivi intermedi (nuovi clienti, conversione). Nessun collegamento attivita-risultati.",
+          "3": "Misurazione parziale. KPI di risultato presenti e qualche KPI di attivita o obiettivo. Il sistema non copre tutti i ruoli o tutte le dimensioni. Frequenza di revisione irregolare.",
+          "4": "Sistema di KPI su tre livelli (attivita, obiettivi, risultati) per la maggior parte dei ruoli. Misurazione regolare. Buona connessione tra attivita e risultati.",
+          "5": "Sistema completo e bilanciato di KPI su tre livelli per tutti i ruoli, con dashboard accessibili, revisione frequente, benchmark di riferimento e chiara catena causale attivita - obiettivi - risultati."
+        }
+      },
+      "q9": {
+        "dimensione": "kpi",
+        "criterio": "Qualita dell'allineamento tra sistema di incentivazione, strategia aziendale e responsabilita dei ruoli",
+        "livelli": {
+          "1": "Incentivazione assente oppure completamente scollegata dalla strategia e dai ruoli. Premia comportamenti irrilevanti o contraddittori. Forte demotivazione diffusa.",
+          "2": "Incentivazione presente ma disallineata. Premia solo i risultati (fatturato) senza coerenza con le responsabilita effettive (es. obiettivi su margine senza autonomia sul prezzo). Genera frustrazione e comportamenti disfunzionali.",
+          "3": "Incentivazione parzialmente allineata. Copre i risultati principali ma trascura attivita strategiche (prospecting, account management). Qualche disallineamento percepito dal team. Motivazione nella media.",
+          "4": "Incentivazione ben strutturata e coerente con strategia e responsabilita. Copre risultati e obiettivi intermedi. Percepita come equa dal team. Buona motivazione.",
+          "5": "Incentivazione perfettamente allineata con strategia, KPI e responsabilita di ciascun ruolo. Mix bilanciato tra risultati, obiettivi e attivita. Percepita come equa e motivante. Meccanismi di revisione attivi."
+        }
+      },
+      "q10": {
+        "dimensione": "strategia",
+        "criterio": "Livello di consapevolezza del management sulle criticita dell'organizzazione commerciale e capacita di identificare priorita di intervento",
+        "livelli": {
+          "1": "Nessuna consapevolezza. L'utente non sa identificare sfide concrete o indica problemi irrilevanti e scollegati dal contesto descritto nelle risposte precedenti.",
+          "2": "Consapevolezza superficiale. Sfide identificate in modo vago, non coerenti con i problemi emersi nelle altre risposte. Nessuna prioritizzazione.",
+          "3": "Consapevolezza parziale. Sfide ragionevolmente pertinenti ma generiche. Parziale coerenza con i problemi emersi. Qualche indicazione su cosa cambiare ma senza ordine di priorita chiaro.",
+          "4": "Buona consapevolezza. Sfide identificate in modo preciso e coerente con le criticita emerse. Priorita chiare con indicazione concreta di cosa cambiare per primo.",
+          "5": "Consapevolezza sistemica. Le sfide identificate riflettono i problemi emersi e li collegano tra loro in modo causale. Priorita ordinate per impatto con visione di un percorso di miglioramento strutturato."
+        }
+      }
+    }
+  },
+  "benchmarks": {
+    "strategia": 3.0,
+    "processi": 3.0,
+    "strumenti": 3.0,
+    "persone": 3.0,
+    "kpi": 3.0,
+    "overall": 3.0
+  }
+}
